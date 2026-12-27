@@ -105,7 +105,7 @@ function caption(){const i=cl(Math.round(J.z),0,11),s=STAGES[i];if(i!==cap){cap=
  if(J.z<8.6){const a=floor(cl(J.z,0,7)),e=lerp(STAGES[a].e,STAGES[a+1].e,cl(J.z-a,0,1));$('sS').innerHTML=`10<sup>${Math.round(e)}</sup> m`}else $('sS').textContent=J.z<9.5?(en()?'?':'؟'):'';if(document.activeElement!==$('zr')||J.anim)$('zr').value=J.z;lit()}
 // تلاوة سورة القلم من قناة القارئ الرسمية على يوتيوب، تبدأ بالضغط على النقطة. لا يُحمَّل شيء قبل الضغط.
 // Surah Al-Qalam from the reciter's official YouTube channel, started by tapping the point. Nothing loads before the tap.
-const RECITE={id:'',ch:'UCzU3jMTL1mFb3Ql9g-pRn9A'};
+const RECITE={id:'WJRqsScmL60',ch:'UCzU3jMTL1mFb3Ql9g-pRn9A'};
 function recite(){if(!RECITE.id||$('rc'))return;try{if(osc&&osc.on)$('snd').click()}catch(e){}
  const d=document.createElement('div');d.id='rc';d.innerHTML=`<div class="rh"><b></b><small></small><button aria-label="">✕</button></div><iframe width="200" height="200" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
  const f=d.querySelector('iframe');f.title=t().rcT;f.src='https://www.youtube-nocookie.com/embed/'+RECITE.id+'?autoplay=1&playsinline=1&rel=0';
