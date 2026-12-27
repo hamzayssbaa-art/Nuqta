@@ -103,7 +103,15 @@ function fly(to,d){J.to=to;if(calm){J.z=to;J.anim=null;return}J.anim={a:J.z,b:to
 let cap=-1;
 function caption(){const i=cl(Math.round(J.z),0,11),s=STAGES[i];if(i!==cap){cap=i;const S=en()?STAGES_EN[i]:[s.n,s.t,s.r];$('sN').textContent=S[0];$('sT').textContent=S[1];$('sR').textContent=S[2];$('goW').hidden=i<7;$('goE').hidden=i<11;$('play').textContent=i>=11?t().replay:t().play}
  if(J.z<8.6){const a=floor(cl(J.z,0,7)),e=lerp(STAGES[a].e,STAGES[a+1].e,cl(J.z-a,0,1));$('sS').innerHTML=`10<sup>${Math.round(e)}</sup> m`}else $('sS').textContent=J.z<9.5?(en()?'?':'؟'):'';if(document.activeElement!==$('zr')||J.anim)$('zr').value=J.z;lit()}
-$('enter').onclick=()=>{mode='jour';show();J.z=10;fly(0,13)};
+// تلاوة سورة القلم من قناة القارئ الرسمية على يوتيوب، تبدأ بالضغط على النقطة. لا يُحمَّل شيء قبل الضغط.
+// Surah Al-Qalam from the reciter's official YouTube channel, started by tapping the point. Nothing loads before the tap.
+const RECITE={id:'',ch:'UCzU3jMTL1mFb3Ql9g-pRn9A'};
+function recite(){if(!RECITE.id||$('rc'))return;try{if(osc&&osc.on)$('snd').click()}catch(e){}
+ const d=document.createElement('div');d.id='rc';d.innerHTML=`<div class="rh"><b></b><small></small><button aria-label="">✕</button></div><iframe width="200" height="200" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
+ const f=d.querySelector('iframe');f.title=t().rcT;f.src='https://www.youtube-nocookie.com/embed/'+RECITE.id+'?autoplay=1&playsinline=1&rel=0';
+ d.querySelector('button').onclick=()=>d.remove();document.body.append(d);rcT()}
+function rcT(){const d=$('rc');if(!d)return;d.querySelector('b').textContent=t().rcT;d.querySelector('small').textContent=t().rcS;const b=d.querySelector('button');b.setAttribute('aria-label',t().rcX);b.title=t().rcX}
+$('enter').onclick=()=>{recite();mode='jour';show();J.z=10;fly(0,13)};
 $('others').onclick=$('tW').onclick=$('goW').onclick=$('bk').onclick=toMap;
 $('tJ').onclick=()=>{if(hopen&&mode==='jour'){ess(false);setHash('')}else toJour(0)};$('tE').onclick=$('goE').onclick=()=>ess(!hopen);
 document.querySelectorAll('[data-a]').forEach(b=>b.onclick=b.dataset.a==='e2w'?toMap:()=>{ess(false);veil(()=>{mode='home';J.z=10;J.anim=null;setHash('')})});
@@ -188,7 +196,7 @@ for(const x of['','2']){$('gn'+x).oninput=()=>half(x);half(x)}
 
 /* ---------- اللغة ---------- */
 function relang(){const d=document.documentElement;d.lang=lang;d.dir=en()?'ltr':'rtl';document.title=t().title;document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t()[e.dataset.t]);$('wname').placeholder=t().ph;$('wname').setAttribute('aria-label',t().ph);$('lng').textContent=t().other;$('lng').lang=en()?'ar':'en';
- cv.setAttribute('aria-label',t().canvas);for(const i of['zi','zo','zr'])$(i).setAttribute('aria-label',t()[i]);$('essAr').hidden=en();$('essEn').hidden=!en();LB.forEach((b,i)=>b.textContent=kn(i));cap=-1;card();hud();sayT();sndT();typeof HB!=='undefined'&&HB.relang()}
+ cv.setAttribute('aria-label',t().canvas);for(const i of['zi','zo','zr'])$(i).setAttribute('aria-label',t()[i]);$('essAr').hidden=en();$('essEn').hidden=!en();LB.forEach((b,i)=>b.textContent=kn(i));cap=-1;card();hud();sayT();sndT();typeof HB!=='undefined'&&HB.relang();rcT()}
 $('lng').onclick=()=>{lang=en()?'ar':'en';try{localStorage.nlang=lang}catch(e){}const p=$('ess').scrollTop/($('ess').scrollHeight||1);relang();if(hopen)$('ess').scrollTop=p*$('ess').scrollHeight};
 relang();
 
