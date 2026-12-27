@@ -2,16 +2,16 @@
 // يُحمَّل عند دخول عالم من عوالم الحكايات فقط. Loaded only when a story world is entered.
 const TOON=(()=>{
 const VS=HP+`attribute vec3 p,n;attribute vec4 c,o;uniform mat4 M,VP;uniform mat4 Bn[10];uniform float sk,ow;uniform vec3 eye;
-varying vec3 N,W;varying vec4 C;
-void main(){mat4 b=mat4(1.);if(sk>.5){int i=int(o.w+.5);for(int k=0;k<10;k++)if(k==i)b=Bn[k];}
+varying vec3 N,W;varying vec4 C;varying float Q;
+void main(){mat4 b=mat4(1.);Q=length(o.xyz);if(sk>.5){int i=int(o.w+.5);for(int k=0;k<10;k++)if(k==i)b=Bn[k];}
 mat4 m=M*b;mat3 r=mat3(m[0].xyz,m[1].xyz,m[2].xyz);vec4 w=m*vec4(p,1.);
 if(ow>0.){float d=length(w.xyz-eye);w.xyz+=r*o.xyz*ow*clamp(d,1.5,70.);}
 W=w.xyz;N=r*n;C=c;gl_Position=VP*w;}`;
 // المواد: 0 عادي، 1 نافذة، 2 ماء، 3 مصباح، 4 جلد، 5 بلا ظل، 6 بلاط، 7 عشب، 8 قماش شفاف الضوء
 const FS=EXT+HP+NOISE+`uniform vec3 L,sunC,skyC,gndC,fogC,eye,ink;uniform float fd,night,t,ow,wet,lamp;
-varying vec3 N,W;varying vec4 C;
+varying vec3 N,W;varying vec4 C;varying float Q;
 void main(){float D=length(W-eye),f=1.-exp(-pow(D*fd,1.5));vec3 c=C.rgb;float m=C.w;
-if(ow>0.){vec3 k=mix(c*.22,ink,.55);gl_FragColor=vec4(mix(k,fogC,f),1.);return;}
+if(ow>0.){if(Q<.01)discard;vec3 k=mix(c*.22,ink,.55);gl_FragColor=vec4(mix(k,fogC,f),1.);return;}
 if(m>4.5&&m<5.5){gl_FragColor=vec4(mix(c*mix(1.,.62,night),fogC,f*.7),1.);return;}
 if(m>2.5&&m<3.5){vec3 g=mix(c*.6,c*1.7+.15,max(night,lamp));gl_FragColor=vec4(mix(g,fogC,f*(1.-night*.7)),1.);return;}
 vec3 n=normalize(N),V=(eye-W)/D;if(dot(n,V)<0.&&m>7.5)n=-n;
@@ -27,7 +27,7 @@ if(m>5.5&&m<6.5){vec2 g=W.xz*vec2(1.25,1.7);g.x+=floor(g.y)*.5;vec2 e=fract(g);f
 if(m>6.5&&m<7.5){c*=.86+.24*ns(W*.35)+.1*step(.6,ns(W*2.1));}
 float d=dot(n,L),lit=smoothstep(.0,.07,d),hi=smoothstep(.6,.66,d);
 vec3 amb=mix(gndC,skyC,n.y*.5+.5);vec3 sh=mix(vec3(.62,.6,.86),vec3(.86,.62,.66),step(3.5,m)*step(m,4.5));
-vec3 o=c*(amb*.62+.16)*mix(sh,vec3(1.),lit*.35)+c*sunC*(lit*.78+hi*.14);
+vec3 o=c*(amb*.5+.12)*mix(sh,vec3(1.),lit*.35)+c*sunC*(lit*.6+hi*.12);
 if(m>7.5)o+=c*sunC*max(-d,0.)*.35;
 float r=1.-max(dot(n,V),0.);o+=mix(skyC,sunC,.5)*smoothstep(.62,.68,r)*(.12+.18*lit)*(1.-night*.5);
 if(wet>0.&&n.y>.8)o+=skyC*.12*wet*step(.55,ns(W*.9));
