@@ -197,7 +197,7 @@ function sunDirs(){const a=(tday-.25)*TAU,sun=norm([cos(a)*.75,sin(a),.42]),moon
 /* ---------- الرسم ---------- */
 const FOV=.9;
 function camera(Wd,Hd,tgt,dist,eyeOverride){const cp=cos(cam.pitch);let e=eyeOverride||[tgt[0]+sin(cam.yaw)*cp*dist,tgt[1]+sin(cam.pitch)*dist,tgt[2]+cos(cam.yaw)*cp*dist];
- if(cam.shake>0){const k=cam.shake*.35;e=[e[0]+sin(clock*37)*k,e[1]+sin(clock*29+1)*k,e[2]+sin(clock*41+2)*k];cam.shake=max(0,cam.shake-.016)}if(scn==='in'&&W.camClamp)W.camClamp(e);else if(scn==='out'&&!eyeOverride)e[1]=max(e[1],gy(e[0],e[2])+.6,.6);const v=look(e,cam.look||tgt),a=Wd/Hd,sh=eyeOverride?0:.08;VP=mul(persp(FOV,a,.15,2400,sh),v);V3={eye:e,R:[v[0],v[4],v[8]],U:[v[1],v[5],v[9]],F:[-v[2],-v[6],-v[10]],k:[Math.tan(FOV/2)*a,Math.tan(FOV/2)],sh}}
+ if(cam.shake>0){const k=cam.shake*.35;e=[e[0]+sin(clock*37)*k,e[1]+sin(clock*29+1)*k,e[2]+sin(clock*41+2)*k];cam.shake=max(0,cam.shake-.016)}if(scn==='in'&&W.camClamp&&!eyeOverride)W.camClamp(e);else if(scn==='out'&&!eyeOverride)e[1]=max(e[1],gy(e[0],e[2])+.6,.6);const v=look(e,cam.look||tgt),a=Wd/Hd,sh=eyeOverride?0:.08;VP=mul(persp(FOV,a,.15,2400,sh),v);V3={eye:e,R:[v[0],v[4],v[8]],U:[v[1],v[5],v[9]],F:[-v[2],-v[6],-v[10]],k:[Math.tan(FOV/2)*a,Math.tan(FOV/2)],sh}}
 function camDist(t,d){if(scn!=='out')return d;const dx=sin(cam.yaw)*cos(cam.pitch),dz=cos(cam.yaw)*cos(cam.pitch);for(let s=.8;s<d;s+=.4)if(cell(t[0]+dx*s,t[2]+dz*s)===2&&t[1]+sin(cam.pitch)*s<gy(t[0]+dx*s,t[2]+dz*s)+9)return max(1.6,s-.6);return d}
 function glows(fr,A,extra=[]){const v=[],e=V3.eye;if(scn==='out')for(const l of lamps)if(l.on){const d=norm(sub(e,l.p)),q=add(l.p,d,.5);v.push(...q,1,.8,.45,2.2,l.p[0]*.13)}
  const x=extra.slice();if(SV.lantern&&SV.q.length&&scn!=='cine'&&scn!=='sail'&&hero.lan)x.push(...hero.lan,1,.8,.4,.35+min(SV.q.length,14)*.08,.3);if(!v.length&&!x.length)return;
@@ -220,7 +220,7 @@ function render(dt){const Wd=innerWidth,Hd=innerHeight,{P,L,moon}=frameData(dt);
  if(hero.talkTo&&scn!=='top'){const n=hero.talkTo,th=Math.atan2(n.x-hero.x,n.z-hero.z),want=th+PI-.8;tgt=mixc(head,[n.x,n.y+1.2*n.c.h,n.z],.5);cam.td=4.8;cam.yaw+=Math.atan2(sin(want-cam.yaw),cos(want-cam.yaw))*min(1,dt*3);cam.pitch=lerp(cam.pitch,.14,min(1,dt*3))}
  const f=cam.snap?1:1-Math.exp(-dt*6);if(cam.snap){cam.snap=0;cam.dist=cam.td;cam.x=tgt[0];cam.y=tgt[1];cam.z=tgt[2]}cam.x=lerp(cam.x,tgt[0],f);cam.y=lerp(cam.y,tgt[1],f);cam.z=lerp(cam.z,tgt[2],f);cam.dist=lerp(cam.dist,camDist([cam.x,cam.y,cam.z],cam.td),1-Math.exp(-dt*4));
  if((hero.mv>.5||hero.air)&&performance.now()-manual>1600&&scn==='out'&&!hero.talkTo){const want=hero.h+PI;cam.yaw+=Math.atan2(sin(want-cam.yaw),cos(want-cam.yaw))*min(1,dt*(hero.air?1.6:.9))}
- camera(Wd,Hd,[cam.x,cam.y,cam.z],cam.dist);const fr={VP,V3,P,L,moon,t:clock,wet,fd:W.fd||.0072,cov:wet};
+ if(scn==='in'&&W.inCam){const c=W.inCam(hero,dt);cam.look=c.t;camera(Wd,Hd,c.t,0,c.e);cam.look=null}else camera(Wd,Hd,[cam.x,cam.y,cam.z],cam.dist);const fr={VP,V3,P,L,moon,t:clock,wet,fd:W.fd||.0072,cov:wet};
  if(scn==='in'){W.drawIn(fr);return}outdoor(fr);glows(fr,P.night*.9+.1,W.glows?W.glows():[]);TOON.rain(fr,wet)}
 /* ---------- السفر بين الجزر ---------- */
 let shipB=null;const sail={z:0,t:0,to:null,ready:0};
