@@ -102,3 +102,25 @@ TALES.harbor2={
   ['ghaida','ومنذ تلك الليلة والريح تهبّ من جهتهم، كأنها تنادي أحدًا.','Since that night the wind has blown from their side, as if it’s calling someone.'],
   ['ghaida','سفينتي جاهزة. هذه بوصلة البحر، وحين [[تشاء|تشائين]] نبحر.','My ship is ready. Here is the sea compass. We sail whenever you like.',{fx:'travel'}],
   ['sys','[[اضغط|اضغطي]] 🧭 أعلى الشاشة لتفتح خريطة البحر.','Tap 🧭 at the top of the screen to open the sea map.',{fx:'f:sailOffered'}]]}]}};
+
+// القصة الكبرى: أبطال كل العوالم يجتمعون في ميناء الحكايات. The grand story: the heroes of every world gather in the harbor.
+Object.assign(TALES.people,{ruba:['رُبى صانعة الطائرات الورقية','Ruba the kite-maker'],madar:['مَدار','Madar'],rayhana:['ريحانة أمينة الأرشيف','Rayhana the archivist']});
+TALES.grand={
+ arrive:['الليلة يجتمع أبطال كل العوالم في ميناء الحكايات.','Tonight the heroes of every world gather in the Harbor of Tales.'],
+ obj:{gather:['[[اذهب|اذهبي]] إلى الساحة، فالجميع ينتظرك هناك','Go to the square; everyone is waiting for you there']},
+ d:{gather:[
+  ['samar','[[وصلت|وصلتِ]]! لم يجتمع أهل كل العوالم في هذا الميناء منذ زمن بعيد.','You’re here! The people of every world haven’t gathered in this harbor for a very long time.'],
+  ['tell','وفي البحر خلف المنارة، رفع سَنَد رأسه من الماء ليسمع.','And out at sea beyond the lighthouse, Sanad lifted his head from the water to listen.'],
+  ['nawwar','سؤالي كان: لماذا نحب النور قبل أن يعلّمنا أحد أن نحبه؟','My question was: why do we love light before anyone teaches us to?'],
+  ['ruba','وسؤال مدينتنا: من يحمل العملاق الذي يحملنا؟','And our town’s question: who carries the giant that carries us?'],
+  ['madar','وسؤالي: من أعطاني القوة؟ عرفت أنني مرآة، ولم أعرف بعدُ كل شيء عن النور.','And mine: who gave me strength? I learned I’m a mirror, but I don’t yet know everything about the light.'],
+  ['rayhana','وكل الرحلات في أرشيفي، ما وقع منها وما كُتب وما تُخيّل، انتهت بسؤال.','And every journey in my archive, whether it happened, was written or was imagined, ended in a question.'],
+  ['samar','[[انظر|انظري]] إلى فانوسك. أسئلة كثيرة، وكلما اشتعل سؤال صار يشبه الذي قبله.','Look at your lantern. Many questions, and each one that catches looks more like the one before.'],
+  ['samar','كأنها كلها سؤال واحد، يُسأل بلغات كثيرة.','As if they were all one question, asked in many languages.'],
+  {choice:[{t:['[[نرفع|نرفع]] الفانوس فوق الساحة ليراه الجميع','We raise the lantern above the square for all to see'],set:{lift:1},go:'lift'},
+   {t:['[[نفتح|نفتح]] الفانوس [[ونطلق|ونطلق]] الأسئلة إلى السماء','We open the lantern and let the questions go up to the sky'],set:{free:1},go:'free'}],ask:['ماذا [[نفعل|نفعل]] بالأسئلة؟','What do we do with the questions?']}],
+  lift:[['tell','[[رفعت|رفعتِ]] الفانوس عاليًا، فاشتعلت الأسئلة كلها معًا، وارتفع نورها فوق الميناء.','You raise the lantern high. All the questions catch at once, and their light rises above the harbor.',{fx:'finale'}]],
+  free:[['tell','[[فتحت|فتحتِ]] الفانوس، فخرجت الأسئلة واحدًا واحدًا كاليراعات، وصعدت.','You open the lantern. The questions come out one by one like fireflies, and rise.',{fx:'finale'}]]},
+ cine:[['ارتفعت الأسئلة كلها، فالتقت في نقطة واحدة فوق الميناء.','All the questions rose and met at a single point above the harbor.'],['كل العوالم خرجت من نقطة واحدة… والأسئلة كلها تعود إليها.','Every world came out of a single point… and every question returns to it.']],
+ end:{ayah:'﴿اللَّهُ نُورُ السَّمَاوَاتِ وَالْأَرْضِ﴾',ref:['النور 35','Qur’an 24:35'],en:['','God is the Light of the heavens and the earth. (meaning)'],note:['النور هنا رمز، لا صورة.','The light here is a symbol, not a picture.'],
+  stay:['[[تابع|تابعي]] التجوال في الميناء','Keep exploring the harbor'],home:['رحلة النقطة من البداية','The Point’s journey from the start']}};

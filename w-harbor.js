@@ -111,8 +111,11 @@ const LOOK={
  taym:{h:.68,skin:sk[0],hair:[.3,.2,.12],hs:0,coat:[.85,.3,.3],pants:[.3,.3,.5],eye:[.3,.5,.7],smile:1},
  jood:{h:.66,skin:sk[1],hair:[.1,.08,.1],hs:1,coat:[.98,.8,.3],skirt:[.3,.6,.5],eye:[.35,.25,.15],smile:1}};
 
+LOOK.ruba={skin:sk[1],scarfHead:[.2,.62,.62],coat:[.98,.72,.28],skirt:[.85,.38,.3],eye:[.3,.5,.35],belt:[.5,.32,.2],bag:[.92,.5,.3],smile:1,goggles:1};
+LOOK.madar={h:.8,skin:sk[3],hair:[.85,.88,.95],hs:2,coat:[.45,.5,.75],pants:[.3,.3,.42],scarf:[.95,.8,.4],eye:[.35,.55,.85],smile:1,bag:[.6,.5,.4]};
+LOOK.rayhana={skin:sk[1],scarfHead:[.25,.45,.7],coat:[.92,.86,.7],skirt:[.3,.42,.6],eye:[.35,.25,.15],smile:1,bag:[.6,.4,.25]};LOOK.samarO=LOOK.samar;
 const QUEST=['nada','sakhr','layan','ghaida','badr','waddah','munir'];
-const DAY={
+const DAY={ruba:[[0,1,11.5,64,0,'home']],madar:[[0,1,11.5,65,0,'home']],rayhana:[[0,1,11.5,66,0,'home']],samarO:[[0,1,20,-33,0,'home']],
  nawwar:[[0,1,10.5,47,0,'idle']],
  nada:[[.2,.45,-9,9.6,0,'work'],[.45,.78,-8.8,11.2,0,'idle'],[.78,.2,-70,-.4,0,'home']],
  sakhr:[[.2,.3,-20,36.4,0,'idle'],[.3,.7,8.2,22.2,0,'work'],[.7,.86,-16,33.5,PI,'sit'],[.86,.2,61.5,70,-PI/2,'fish']],
@@ -131,7 +134,7 @@ const INSIDE=pal(0x2a1a14,0x2a1a14,0x2a1a14,0xffd8a0,0xe8b080,0x6a4030,0x2a1a14,
 const QTEXT={sakhrNight:['كيف أعرف يقينًا شيئًا لا أراه؟','How can I be sure of something I can’t see?'],nawwar:['لماذا نحب النور قبل أن يعلّمنا أحد أن نحبه؟','Why do we love light before anyone teaches us to?']};
 for(const k of QUEST)QTEXT[k]=C1.q[k][2];
 const S=()=>K.S,hero=()=>K.hero,npc=id=>K.npc(id);
-const COL={nawwar:'#ffcf5a',samar:'#c9a2e8',ghaida:'#ff9a8a'};
+const COL={nawwar:'#ffcf5a',samar:'#c9a2e8',samarO:'#c9a2e8',ghaida:'#ff9a8a',ruba:'#ffb347',madar:'#9ab8ff',rayhana:'#9ad0ff'};
 function runD(k,id,o={}){K.run(C1.d[k]||TALES.harbor2.d[k],{who:id,dict:{...C1.d,...TALES.harbor2.d},...o})}
 function toNight(){const s=S();s.st='light';s.t=K.tday=.9;K.keep();K.hud();K.fade(()=>{K.scn='out';K.place(hero(),20,-32.5,0);K.cam.snap=1;if(!s.f.companion)K.place(npc('sakhr'),61.4,68,-PI/2);if(s.f.companion)K.place(npc('nawwar'),21.5,-32.4,0);K.cam.yaw=PI;K.cam.pitch=.3})}
 function enterHouse(){K.fade(()=>{K.scn='in';const h=hero();h.x=0;h.z=3.4;h.y=0;K.cam.snap=1;h.h=PI;K.cam.yaw=0;K.cam.pitch=.3;K.hud()})}
@@ -140,18 +143,28 @@ function climb(){K.fade(()=>{K.scn='top';K.cam.snap=1;const h=hero();h.x=63;h.z=
  if(S().st==='light')setTimeout(()=>K.run(C1.d.top,{dict:C1.d}),K.env.calm?50:700)})}
 function descend(){K.fade(()=>{K.scn='out';K.cam.snap=1;K.place(hero(),63,94.6,PI);K.cam.yaw=0;K.cam.look=null})}
 const LAMPS_ROUTE=()=>K.lamps.filter(l=>l.grp==='street'||l.grp==='plaza');
+// القصة الكبرى: يجتمع الجميع في الساحة، ثم تلتقي الأسئلة في نقطة واحدة
+const GR=TALES.grand,grandOn=()=>K.SV&&K.SV.grand&&!K.SV.finale,RING={samarO:0,nawwar:1,ruba:2,madar:3,rayhana:4,ghaida:5};
+const fin={t:-1,pend:0};let endEl=null;
+function startFinale(){K.scn='cine';fin.t=0;K.cam.look=null;K.cineRun(GR.cine,K.env.calm?3:4.8,showEnd)}
+function showEnd(){const E=TALE.el,G=GR.end;K.scn='out';fin.t=-1;K.SV.finale=1;K.keep();K.hud();K.cam.snap=1;
+ if(!endEl){document.head.append(E('style',{},`#hbEndC{position:fixed;inset:0;z-index:7;display:flex;align-items:center;justify-content:center;padding:22px;background:radial-gradient(circle at 50% 42%,#fffef6 0,#fff3c8 22%,#f2c46acc 48%,#0b0f24ee 85%);animation:hbW 2.4s ease-out}@keyframes hbW{0%{background:#fff}}
+#hbEndC>div{max-width:460px;text-align:center;color:#1a1630}#hbEndC .ay{font:500 clamp(30px,8vw,44px)/1.6 var(--k);margin:0 0 4px}#hbEndC .rf{font-size:16px;opacity:.8}#hbEndC .en{font-size:17px;margin:10px 0 0}#hbEndC .nt{font-size:15px;opacity:.75;margin:14px 0 22px}
+#hbEndC .row{justify-content:center}#hbEndC button{background:#1a1630;color:#fffdf6;border:0;min-height:50px}#hbEndC button.alt{background:#ffb347;color:#1a1630}`));endEl=E('div',{id:'hbEndC',hidden:''});document.getElementById('hb').append(endEl)}
+ const ar=document.documentElement.lang!=='en';endEl.replaceChildren(E('div',{},E('p',{cls:'ay',lang:'ar',dir:'rtl'},G.ayah),E('p',{cls:'rf'},tx(G.ref)),...(ar?[]:[E('p',{cls:'en'},G.en[1])]),E('p',{cls:'nt'},tx(G.note)),
+  E('div',{cls:'row'},E('button',{onclick:()=>{endEl.hidden=true}},tx(G.stay)),E('button',{cls:'alt',onclick:()=>{endEl.hidden=true;location.hash=''}},tx(G.home)))));endEl.hidden=false}
 // بعد الفصل الأول: الريّسة غيداء تعرض الإبحار إلى العمالقة
 const done=()=>S().st==='done';
 const W={id:'harbor',title:()=>C1.title,grid:[-110,-100,.5,440,440],gy,keys:KEYS,DAY,LOOK,dict:C1.d,colors:COL,chat:C1.chat,start:[10.5,56,PI],dock:[10.5,58,PI],followStart:[20,-32],
  fresh:()=>({st:'intro',f:{},t:.7,pos:[10.5,56,PI]}),build,
- init(){samar=Object.assign(K.mkNpc('samar',LOOK.samar),{x:0,z:-3.5,h:0,y:.35})},
+ init(){TALES.people.samarO=TALES.people.samar;samar=Object.assign(K.mkNpc('samar',LOOK.samar),{x:0,z:-3.5,h:0,y:.35})},
  insiders:()=>[samar],extra:id=>id==='samar'?samar:null,inY:0,
  inRoom(x,z){if(x<IN.x0||x>IN.x1||z<IN.z0||z>IN.z1)return false;for(const[ox,oz,w,d]of IN.obs)if(abs(x-ox)<w/2+.3&&abs(z-oz)<d/2+.3)return false;return Math.hypot(x-samar.x,z-samar.z)>.6},
  camClamp(e){e[0]=cl(e[0],-6.6,6.6);e[2]=cl(e[2],-5.6,5.6);e[1]=min(e[1],5.7)},
  constrain(h){const dx=h.x-63,dz=h.z-99,d=Math.hypot(dx,dz)||1;h.x=63+dx/d*2.75;h.z=99+dz/d*2.75;h.y=Y0+20.3},
  noFly:()=>!done(),
  top(x,z,k){if(Math.hypot(x-63,z-99)<3.6)return Y0+26;return k===2?Y0+11:gy(x,z)},
- obj(){const s=S(),st=s.st,ob=st==='done'?(K.SV.travel?TALES.harbor2.obj.map:TALES.harbor2.obj.sail):C1.obj[st==='intro'?'meet':st==='top'?'light':st];if(!ob)return null;return st==='ask'?[ob[0]+` (${min(3,K.SV.q.length)}/3)`,ob[1]+` (${min(3,K.SV.q.length)}/3)`]:ob},
+ obj(){if(grandOn())return GR.obj.gather;const s=S(),st=s.st,ob=st==='done'?(K.SV.travel?TALES.harbor2.obj.map:TALES.harbor2.obj.sail):C1.obj[st==='intro'?'meet':st==='top'?'light':st];if(!ob)return null;return st==='ask'?[ob[0]+` (${min(3,K.SV.q.length)}/3)`,ob[1]+` (${min(3,K.SV.q.length)}/3)`]:ob},
  qtext:id=>QTEXT[id],
  talk(id){const s=S(),st=s.st;
   if(id==='sakhr_n'){runD('sakhrNight','sakhr');return true}
@@ -162,12 +175,12 @@ const W={id:'harbor',title:()=>C1.title,grid:[-110,-100,.5,440,440],gy,keys:KEYS
   if(id==='ghaida'&&st==='done'){runD('ghaidaSail','ghaida',{done:()=>{if(K.SV.travel)K.seaMap()}});return true}
   if(id==='samar'){K.run(C1.chat.samar.map(l=>['samar',...l]),{who:'samar'});return true}
   return false},
- fx(k){const s=S();if(k==='light'){s.f.lit=1;litT=K.clock}if(k==='giants'){s.f.giants=1;K.cam.look=[-140,30,430]}if(k==='done'){s.st='done';K.keep();K.hud()}},
+ fx(k){const s=S();if(k==='finale')fin.pend=1;if(k==='light'){s.f.lit=1;litT=K.clock}if(k==='giants'){s.f.giants=1;K.cam.look=[-140,30,430]}if(k==='done'){s.st='done';K.keep();K.hud()}},
  near(d,bd){const s=S(),st=s.st,h=hero();
   if(K.scn==='in'){if(d(samar.x,samar.z)<2.6)return{t:UI.talk,go:()=>K.talk('samar')};if(h.z>4.4)return{t:UI.leave,go:leaveHouse};return{none:1}}
   if(K.scn==='top')return st==='done'||!s.f.lit?{t:[TALE.g('[[انزل|انزلي]]'),'Go down'],go:descend}:{none:1};
   const dh=d(20,-33.6),dl=d(63,95.4);if(dh<2.6&&dh<bd)return{t:UI.enter,go:enterHouse};if(dl<2.6&&dl<bd+.8&&(st==='light'||st==='done'))return{t:UI.climb,go:climb};return null},
- story(n){const s=S(),st=s.st;if(n.id==='nawwar'){if(st==='light'&&s.f.companion)return'follow';if(st==='done'||st==='light'&&!s.f.companion)return[60.5,93.5,0,'idle']}
+ story(n){const s=S(),st=s.st;if(grandOn()&&n.id in RING){const a=RING[n.id]/6*TAU+.5;return[20+cos(a)*6.2,-14+sin(a)*6.2,Math.atan2(-cos(a),-sin(a)),'idle']}if(n.id==='nawwar'){if(st==='light'&&s.f.companion)return'follow';if(st==='done'||st==='light'&&!s.f.companion)return[60.5,93.5,0,'idle']}
   if(n.id==='sakhr'&&st==='light'&&!s.f.companion)return s.f.sakhrMet?[61.5,94.5,0,'idle']:[61.4,68,-PI/2,'fish'];if(n.id==='sakhr'&&st==='done'&&!s.f.companion)return[61.5,94.5,0,'idle'];
   if(n.id==='ghaida'&&(st==='intro'||st==='done'))return[11.8,63,-PI/2,'idle'];return null},
  npcPre(n){if(K.scn==='top'&&n.id==='nawwar'&&S().f.companion){if(!n.talk){const a=.42;n.x=63+sin(a)*2.75;n.z=99+cos(a)*2.75;n.h=a}n.y=Y0+20.3;n.mv=0;n.hid=0;return true}},
@@ -175,23 +188,24 @@ const W={id:'harbor',title:()=>C1.title,grid:[-110,-100,.5,440,440],gy,keys:KEYS
  roam:{play(n){if(Math.hypot(n.x-20,n.z+14)>12){n.path=K.astar(n.x,n.z,20,-7.5);n.pi=0}else{const a=Math.atan2(n.z+14,n.x-20)+(Math.random()-.5)*1.6,R=4+Math.random()*3.5;n.path=[[20+cos(a)*R,-14+sin(a)*R]];n.pi=0;n.wait=.5+Math.random()*2}},
   porter(n){n.leg=!n.leg;n.path=K.astar(n.x,n.z,n.leg?-1:-11,n.leg?33.5:20.6);n.pi=0;n.wait=2+Math.random()*2},
   lamps(n){const L=LAMPS_ROUTE().filter(l=>!l.on);if(L.length){L.sort((a,b)=>Math.hypot(a.p[0]-n.x,a.p[2]-n.z)-Math.hypot(b.p[0]-n.x,b.p[2]-n.z));const l=L[0];n.path=K.astar(n.x,n.z,l.p[0]+.9,l.p[2]-(l.p[2]>0?1.2:-1.2))||[[l.p[0],l.p[2]]];n.pi=0;n.wait=1.2}}},
- timeFlows:()=>S().st!=='light'&&S().st!=='top',
+ timeFlows:()=>!grandOn()&&S().st!=='light'&&S().st!=='top',
  wet:()=>{const s=S();return s.st==='light'&&!s.f.companion&&!s.f.lit?1:0},
  tick(){const s=S(),st=s.st,t=K.tday,night=t>.76||t<.24,deep=t>.86||t<.24,want=l=>l.grp==='jetty'?(st==='done'?night:st==='light'&&s.f.companion?null:false):l.grp==='house'||l.grp==='quay'?night:deep?true:null;
   for(const l of K.lamps){const w=want(l);if(w!=null&&!!l.on!==w)l.on=w?1:0;if(w==null&&!night&&l.on&&t>.24&&t<.3)l.on=0}
+  if(grandOn()&&K.scn==='out'&&!TALE.busy()&&!s.f.gathered&&Math.hypot(hero().x-20,hero().z+14)<12.5){s.f.gathered=1;K.run(GR.d.gather,{who:'samarO',dict:GR.d,done:()=>{if(fin.pend){fin.pend=0;startFinale()}}})}
   const h=hero();if(st==='light'&&K.scn==='out'&&!TALE.busy()&&h.x>59&&h.x<67&&h.z>40){if(!s.f.companion&&!s.f.sakhrMet&&Math.hypot(h.x-61.4,h.z-68)<4.5){s.f.sakhrMet=1;W.talk('sakhr_n')}if(s.f.companion&&!s.f.walk&&h.z>46){s.f.walk=1;runD('nawwarWalk','nawwar')}}},
- marker(n){const s=S();return s.st==='ask'&&QUEST.includes(n.id)&&!K.SV.q.includes(n.id)||s.st==='meet'&&n.id==='nawwar'||s.st==='done'&&!K.SV.travel&&n.id==='ghaida'},
- goal(){const st=S().st;return st==='house'?[20,-34]:st==='light'?[63,96]:null},
- glows(){const s=S(),v=[];if(s.f.lit&&K.scn!=='in')v.push(63,Y0+21.8,99,...(s.f.light==='own'?[1,.86,.55]:[.85,.95,1]),4.5,0);if((s.f.giants||s.st==='done')&&K.scn!=='in')v.push(-248,18,406,1,.8,.4,40,0);return v},
+ marker(n){const s=S();if(grandOn())return n.id==='samarO'&&!s.f.gathered;return s.st==='ask'&&QUEST.includes(n.id)&&!K.SV.q.includes(n.id)||s.st==='meet'&&n.id==='nawwar'||s.st==='done'&&!K.SV.travel&&n.id==='ghaida'},
+ goal(){if(grandOn())return[20,-14];const st=S().st;return st==='house'?[20,-34]:st==='light'?[63,96]:null},
+ glows(){const s=S(),v=[];if(fin.t>=0){const P=[20,70,-14],n=max(12,min(40,K.SV.q.length*3));for(let i=0;i<n;i++){const a=i*2.39996,R=3+(i%7)*1.2,u=ss(0,1,(fin.t-i*.08)/7),st=[20+cos(a)*R,3+(i%5)*.6,-14+sin(a)*R];v.push(lerp(st[0],P[0],u),lerp(st[1],P[1],u)+sin(K.clock*2+i)*(1-u),lerp(st[2],P[2],u),1,.85,.5,1.4,0)}v.push(...P,1,.95,.8,2+ss(5,9.5,fin.t)*160,0)}if(s.f.lit&&K.scn!=='in')v.push(63,Y0+21.8,99,...(s.f.light==='own'?[1,.86,.55]:[.85,.95,1]),4.5,0);if((s.f.giants||s.st==='done')&&K.scn!=='in')v.push(-248,18,406,1,.8,.4,40,0);return v},
  drawOut(fr,o){const s=S(),c=K.clock;set({fd:.0021});if(s.f.giants||s.st==='done')draw(giants);set({fd:fr.fd});
   for(const b of boats.concat([ship])){const y=sin(c*1.3+b.ph)*.08-.05;TOON.mesh(b.m,trs([b.x,y,b.z],b.yaw,b.s,sin(c*.9+b.ph)*.02,sin(c*1.1+b.ph)*.03),fr)}
   TOON.mesh(lhRoom,I4(),{...fr,outline:false},null,0);
   if(s.f.lit&&K.scn!=='cine'){gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);gl.depthMask(false);gl.disable(gl.CULL_FACE);const k=min(1,(c-litT)/3);set({M:trs([63,Y0+21.8,99],c*.45,k),ow:0,sk:0,fd:.0015});draw(beam);set({fd:fr.fd});gl.depthMask(true);gl.disable(gl.BLEND)}},
  drawIn(fr){gl.clearColor(...INSIDE.fog,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);const F2={...fr,P:INSIDE,L:norm([.3,.8,.5]),fd:.02,lamp:1};use('tn',TOON.uni(F2));TOON.mesh(inside,I4(),F2);K.chars(F2,[samar]);K.glows(F2,1)},
  intro(){K.scn='cine';cineT=0;K.tday=.7;S().st='intro';K.cineRun(C1.intro,K.env.calm?3.5:5.4,()=>{K.scn='out';K.setSt('meet');K.place(hero(),10.5,58,PI);hero().safe=[10.5,58];K.cam.yaw=0;K.cam.pitch=.36;K.cam.snap=1;K.fade(()=>{})})},
- cine(dt){cineT+=dt;const u=ss(0,1,cineT/22);ship.z=lerp(190,60,ss(0,.92,u));return{e:[lerp(-40,16,u),lerp(46,9,u),lerp(170,84,u)],t:[10,lerp(10,4,u),lerp(40,58,u)]}},
- enter(arrive){const s=S();if(s.st==='top')s.st='light';for(const l of K.lamps)l.on=0;if(K.tday>.8||K.tday<.24)for(const l of K.lamps)if(l.grp!=='jetty'||s.st==='done')l.on=1;ship.z=60},
- arrive(){TALE.say1(TALES.harbor2.back,4200)}};
+ cine(dt){if(fin.t>=0){fin.t+=dt;const u=ss(0,1,fin.t/7);return{e:[20,4,18],t:[20,lerp(6,62,u),-14]}}cineT+=dt;const u=ss(0,1,cineT/22);ship.z=lerp(190,60,ss(0,.92,u));return{e:[lerp(-40,16,u),lerp(46,9,u),lerp(170,84,u)],t:[10,lerp(10,4,u),lerp(40,58,u)]}},
+ enter(arrive){const s=S();if(grandOn()){K.tday=.88;s.t=.88;for(const id in RING){const n=npc(id),q=W.story(n);if(n&&q){K.place(n,q[0],q[1],q[2]);n.spot=-1}}}if(s.st==='top')s.st='light';for(const l of K.lamps)l.on=0;if(K.tday>.8||K.tday<.24)for(const l of K.lamps)if(l.grp!=='jetty'||s.st==='done')l.on=1;ship.z=60},
+ arrive(){if(grandOn()){K.tday=.88;S().t=.88;TALE.say1(GR.arrive,4600)}else TALE.say1(TALES.harbor2.back,4200)}};
 let cineT=0;
 HB.def(W);
 })();

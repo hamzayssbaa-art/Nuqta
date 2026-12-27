@@ -55,15 +55,15 @@ else if(skin>.5){
 #ifdef DV
 if(bs>0.){bs*=1.-smoothstep(18.,55.,D);if(mt>9.5)bs=.4*(1.-smoothstep(25.,90.,D));vec3 dx=dFdx(W),dy=dFdy(W),r1=cross(dy,n),r2=cross(n,dx);float dt=dot(dx,r1);vec3 g=sign(dt)*(dFdx(h)*r1+dFdy(h)*r2);n=normalize(abs(dt)*n-bs*g+1e-9);}
 #endif
-float nl=dot(n,L),nv=max(dot(n,V),0.);float d=max(nl,0.)*.85+.15*max(nl*.5+.5,0.);
+float nl=dot(n,L),nv=max(dot(n,V),0.);float d=max(nl,0.)*.85+.15*max(nl*.5+.5,0.);d=mix(d,.1+smoothstep(.16,.24,d)*.5+smoothstep(.58,.64,d)*.42,mt>9.5?.18:.82);
 vec3 am=mix(fog*.55,top*.8+fog*.35,n.y*.5+.5)*.5+.13;float ao=skin>.5?.62+.38*smoothstep(-.9,.35,n.y):1.;
 vec3 o=c*(d*sun*1.08+am*ao);
 if(m>1.5&&m<2.5)o+=c*sun*max(dot(-n,L),0.)*.5;
 if(fur>0.&&skin>.5)o*=.5+.62*lay;
-vec3 hv=normalize(L+V);if(mt<9.)o+=sun*pow(max(dot(n,hv),0.),pw)*gs*step(0.,nl)*(skin>.5?1.:.35);
+vec3 hv=normalize(L+V);if(mt<9.)o+=sun*smoothstep(.42,.5,pow(max(dot(n,hv),0.),pw))*gs*.9*step(0.,nl)*(skin>.5?1.:.35);
 o+=mix(fog,sun,.3)*pow(1.-nv,4.)*.2;
 if(m>2.5){float r=pow(1.-nv,1.6);o=c*(.45+.9*r)+sun*pow(max(dot(n,hv),0.),50.)*.6;a=al*(.3+.62*r);o=mix(o,fog,(1.-exp(-pow(D*fd,2.)))*.6);gl_FragColor=vec4(o,a);return;}
-o=mix(o,c*1.25,E);if(wt>.5)o+=sun*pow(max(dot(reflect(-L,n),V),0.),90.)*.9;
+if(wt<.5)o*=mix(1.,.22,smoothstep(.3,.14,nv)*(1.-smoothstep(.7,.95,abs(n.y)))*(1.-smoothstep(25.,70.,D))*(1.-E));o=mix(o,c*1.25,E);if(wt>.5)o+=sun*pow(max(dot(reflect(-L,n),V),0.),90.)*.9;
 float g=1.-exp(-pow(D*fd,2.));gl_FragColor=vec4(mix(o,fog,g*(1.-E*.45)),a);}`],
 pl:[HP+`attribute vec3 p;uniform mat4 M,VP;varying vec3 P,N;varying vec3 W;void main(){P=p;N=normalize((M*vec4(p,0.)).xyz);vec4 w=M*vec4(p,1.);W=w.xyz;gl_Position=VP*w;}`,
 HP+NOISE+`uniform vec3 c0,c1,c2,cs,at,L,eye;uniform float sd,sea,hot,cl,al,halo,t;varying vec3 P,N,W;
@@ -75,14 +75,14 @@ float o=1.-smoothstep(sea-.012,sea+.004,h);c=mix(c,cs*(.55+.6*h/sea),o);if(hot>.
 float ice=smoothstep(.93,1.,abs(P.y)+r*.12)*(1.-hot);c=mix(c,vec3(.93,.96,1.),ice);
 float sp=o*(1.-hot)*pow(max(dot(reflect(-L,N),V),0.),60.)*.45;
 float k=smoothstep(.5,.72,fb(P*2.6+vec3(t*.012,sd,0.)+fb(P*4.+sd)*.9))*cl;c=mix(c,vec3(1.),k*.85);
-float li=smoothstep(-.12,.75,l);vec3 u=c*(li*1.15+.03)+sp;u+=cs*e*(1.-li)*.9;
-u+=at*pow(1.-max(nv,0.),2.6)*(li*.9+.06);gl_FragColor=vec4(u,al);}`],
+float li=smoothstep(-.12,.75,l);li=mix(li,.05+smoothstep(.12,.18,li)*.55+smoothstep(.55,.6,li)*.4,.8);vec3 u=c*(li*1.15+.03)+sp;u+=cs*e*(1.-li)*.9;
+u+=at*pow(1.-max(nv,0.),2.6)*(li*.9+.06);u*=mix(1.,.35,smoothstep(.16,.05,max(nv,0.)));gl_FragColor=vec4(u,al);}`],
 sk:[`attribute vec2 p;varying vec2 v;void main(){v=p;gl_Position=vec4(p,.9999,1.);}`,
 HP+NOISE+`varying vec2 v;uniform vec3 R,U,F,top,fog,sun,L,m1,m2;uniform vec2 k;uniform float sh,st,t,cl;
 vec3 moon(vec3 c,vec3 d,vec3 m,float r,vec3 col){float q=dot(d,m);if(q<cos(r))return c;vec3 n=normalize(d*q-m);float s=sqrt(1.-q*q)/sin(r);vec3 N=n*s-m*sqrt(max(0.,1.-s*s));float l=smoothstep(-.1,.7,dot(N,L));vec3 g=col*(.75+.4*ns(N*5.));return mix(c,g*l+c*.75*(1.-l),smoothstep(1.,.96,s));}
 void main(){vec3 d=normalize(F+R*v.x*k.x+U*(v.y-sh)*k.y);float y=max(d.y,0.);vec3 c=mix(fog,top,1.-pow(1.-y,3.2));
 vec3 g=floor(d*190.);float s=step(.9965,h3(g+3.))*st*smoothstep(.02,.35,d.y);c+=s*(.6+.4*sin(t*2.+h3(g)*50.));
-if(d.y>.01){vec2 u=d.xz/(d.y+.12);float q=smoothstep(.48,.85,fb(vec3(u*.9+t*.01,3.)))*cl*smoothstep(.0,.22,d.y);c=mix(c,mix(fog,sun,.55),q*.7);}
+if(d.y>.01){vec2 u=d.xz/(d.y+.12);float cf=fb(vec3(u*.9+t*.01,3.)),q=smoothstep(.56,.6,cf)*cl*smoothstep(.0,.22,d.y);c=mix(c,mix(mix(fog,sun,.5),vec3(1.),.45),q*.8);c=mix(c,mix(fog,top,.3),smoothstep(.6,.66,cf)*smoothstep(.75,.6,cf+.1)*cl*.0);}
 float q=max(dot(d,L),0.);c+=sun*(pow(q,900.)*2.5+pow(q,24.)*.28+pow(q,5.)*.12);c=moon(c,d,m1,.15,mix(sun,fog,.4));c=moon(c,d,m2,.06,vec3(.85,.85,.95));gl_FragColor=vec4(c,1.);}`]};
 const PR={};
 function initGL(){for(const k in SH){const p=gl.createProgram();SH[k].forEach((s,i)=>{const o=gl.createShader(i?gl.FRAGMENT_SHADER:gl.VERTEX_SHADER);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw Error(k+i+gl.getShaderInfoLog(o));gl.attachShader(p,o)});
