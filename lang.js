@@ -8,7 +8,7 @@ const STAGES_EN=[
 ['A living planet','A ball of rock, water and thin air, turning with everyone who ever lived, loved and died on it.','“No creature walks the earth, nor bird flies on its two wings, but they are communities like you.” Qur’an 6:38 (meaning)'],
 ['The Sun and its family','One star holds its planets by gravity. From here, Earth is a point you can barely see.','Every orbit goes around something. What do you go around?'],
 ['The galaxy','Hundreds of billions of stars in a turning disc. Our Sun sits on an arm, far from the centre.','Touch any point here to visit an imagined world around it.'],
-['The cosmic web','Galaxies form threads and knots around vast emptiness. The observable universe is about 93 billion light-years across.','It resembles the web of nerves we passed. The likeness is in the shape. It does not prove that the universe thinks.'],
+['The cosmic web','Galaxies form threads and knots around vast emptiness. The observable universe is about 93 billion light-years across.','“Look again: do you see any crack?” Qur’an 67:3 (meaning). It resembles the web of nerves we passed. The likeness is in the shape. It does not prove that the universe thinks.'],
 ['Other universes','Is our universe one bubble among many? This is a hypothesis. Nobody has observed it.','“And He creates what you do not know.” Qur’an 16:8 (meaning)'],
 ['A point in the dark','We grew until all that was and will be became a single point.','This is an image, not a measurement. Keep zooming out.'],
 ['It filled with light','“God is the Light of the heavens and the earth.” Qur’an 24:35 (meaning)','The light on this screen is a symbol. Nothing is like God.']];
