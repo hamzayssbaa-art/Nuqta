@@ -44,7 +44,7 @@ function buildRoom(K){room=[];for(let f=0;f<7;f++){const b=new TB,t=TINT[f];b.ol
   b.ol=0;for(let i=0;i<8;i++){const r0=RR-1-(i+1)*1.15,r1=RR-1-i*1.15,col=mixc(hx(0x2a2440),t,.14+(i%2)*.12);for(let k=0;k<32;k++){const a=k/32*TAU,e=(k+1)/32*TAU;b.quad([cos(a)*max(0,r0),.02+i*.001,sin(a)*max(0,r0)],[cos(e)*max(0,r0),.02+i*.001,sin(e)*max(0,r0)],[cos(e)*r1,.02+i*.001,sin(e)*r1],[cos(a)*r1,.02+i*.001,sin(a)*r1],col,5)}}
   for(let k=0;k<32;k++){const a=k/32*TAU,c=cos(a),s=sin(a);b.box([c*(RR+.3),0,s*(RR+.3)],[2.3,s>.15?1.1:7,.5],k%2?mixc(hx(0xdfe8f4),t,.4):hx(0xeaf6ff),k%2?0:5,{yaw:-a-PI/2})}
   b.box([0,6.8,0],[.1,.1,.1],t,0);room.push(b.buf())}
- const L=new TB;L.ol=0;L.cyl([0,0,0],[0,18,0],1.1,.25,hx(0x6a6250),3,16,0);lightCol=L.buf();
+ const L=new TB;L.ol=0;L.cyl([0,0,0],[0,18,0],1.1,.25,hx(0x3a3428),3,16,0);lightCol=L.buf();
  const g=new TB;g.box([0,0,0],[.7,1.2,.7],hx(0x4a4a66),0);g.ell([0,1.6,0],[.55,.7,.55],hx(0x8fe8ff),3,8);tgtM=g.buf();
  const pc=new TB;pc.cyl([0,0,0],[0,3.2,0],.75,.65,hx(0x6a6488),0,10);pc.cyl([0,3.2,0],[0,3.5,0],.95,.95,hx(0xf0c060),0,10);pc.cyl([0,-.01,0],[0,.3,0],.95,.95,hx(0xf0c060),0,10);pilM=pc.buf();const d=new TB;d.box([0,0,0],[.5,4,3],hx(0xf0c060),0);d.box([.1,0,0],[.4,3.4,2.2],hx(0xfff1c8),3);doorM=d.buf()}
 function mirMesh(x,z,s){const b=new TB,yaw=s===0?PI/4:-PI/4;b.cyl([x,0,z],[x,.35,z],.55,.5,hx(0x4a4a66),0,10);b.box([x,.35,z],[1.7,2.3,.14],hx(0xdff4ff),5,{yaw});b.box([x,.3,z],[1.9,.12,.24],hx(0xf0c060),0,{yaw});b.box([x,2.62,z],[1.9,.12,.24],hx(0xf0c060),0,{yaw});return b.buf()}
