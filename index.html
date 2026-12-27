@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<title>النقطة والواحد</title>
+<meta name="description" content="A journey from the atom to the light, in Arabic and English. رحلة من الذرة إلى النور.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Markazi+Text:wght@400;500;600&family=Reem+Kufi:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#000;--ink:#f6f3ec;--dim:#b9b8c0;--line:#ffffff2e;--tile:#5fc9bf;--glass:#07080dcc;--k:'Reem Kufi',Tahoma,sans-serif;--m:'Markazi Text','Times New Roman',serif;--q:Amiri,'Times New Roman',serif}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 20px/1.45 var(--m);overflow:hidden}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--glass);border-radius:24px;min-height:44px;padding:4px 18px;font:500 16px var(--k)}
+button:hover{border-color:currentColor}
+:focus-visible{outline:2px solid var(--tile);outline-offset:2px}
+.main{background:#f6f3ec;color:#08090e;border-color:#f6f3ec}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#gl{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
+#light{position:fixed;inset:0;pointer-events:none;opacity:0;background:#fffdf6}
+#veil{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .35s;z-index:4}
+#veil.on{opacity:1}
+header{position:fixed;z-index:6;inset:0 0 auto;display:flex;gap:6px;align-items:center;padding:12px 16px}
+header b{font:600 21px var(--k);margin-inline-end:auto;display:flex;align-items:center;gap:10px}
+header b::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:currentColor;box-shadow:0 0 14px 3px currentColor}
+header button{padding:4px 13px;background:none;border-color:transparent}
+header button[aria-current=true]{border-color:currentColor}
+.lit header,.lit #jour,.lit #hud{color:#14120c}.lit{--line:#0000003a;--dim:#4b473c;--glass:#fffdf6cc}
+.lit .main{background:#14120c;color:#fffdf6}
+.panel{position:fixed;z-index:3;inset:auto 0 0;padding:0 16px max(16px,env(safe-area-inset-bottom));pointer-events:none}
+.panel>div{max-width:680px;margin:auto}
+.panel button,.panel input,.panel .row{pointer-events:auto}
+[lang=en]{letter-spacing:0}#lng{padding-inline:8px}@media(max-width:480px){header{gap:0;padding-inline:10px}header b{font-size:0;gap:0}header button{padding:4px 9px;font-size:15px}}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.panel h2{font:600 clamp(28px,6vw,42px)/1.15 var(--k);margin:0 0 2px;text-wrap:balance}
+.panel p{margin:0 0 10px;max-width:62ch;text-shadow:0 0 10px #000,0 0 3px #000}
+.lit .panel p{text-shadow:none}
+.dim{color:var(--dim);font-size:18px}
+#home{position:fixed;z-index:3;inset:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;padding:16px 20px 9vh;pointer-events:none}
+#home h1{font:600 clamp(38px,9vw,64px)/1.1 var(--k);margin:0 0 8px;text-wrap:balance}
+#home p{margin:0 0 20px;max-width:36ch;font-size:22px}
+#home button{pointer-events:auto;font-size:18px;min-height:50px;padding-inline:26px}
+#home .row{justify-content:center}
+input[type=range]{appearance:none;width:100%;height:44px;background:none;margin:0;flex:1}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:var(--dim)}
+input[type=range]::-moz-range-track{height:2px;background:var(--dim)}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:22px;height:22px;margin-top:-10px;border-radius:50%;background:currentColor;box-shadow:0 0 16px 4px #ffffff66;border:0}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:currentColor;border:0}
+.zoom{flex-wrap:nowrap}.zoom button{width:46px;padding:0;font-size:24px;flex:none}
+.scale{direction:ltr;unicode-bidi:isolate;font:500 17px var(--k)}
+.scale sup{font-size:.72em}
+#labels button{position:fixed;z-index:2;left:0;top:0;min-height:36px;padding:0 10px;font-size:15px;background:none;border:0;text-shadow:0 0 8px #000,0 0 3px #000;white-space:nowrap}
+#wname{background:var(--glass);border:1px solid var(--line);border-radius:24px;min-height:46px;padding:4px 18px;flex:1 1 180px;font-size:19px}
+#say{position:fixed;z-index:3;left:0;top:0;width:min(290px,80vw);background:#fffdf6;color:#14120c;border-radius:18px;padding:12px 18px;pointer-events:none;box-shadow:0 8px 40px #0008}
+#say b{font:600 15px var(--k);color:#0c6d66;display:block}
+#say::after{content:"";position:absolute;bottom:-9px;left:calc(50% - 10px);border:10px solid transparent;border-top-color:#fffdf6;border-bottom:0}
+#hud{position:fixed;z-index:3;top:66px;inset-inline-start:16px;display:flex;gap:7px;align-items:center;font-size:17px}
+#hud i{width:9px;height:9px;border-radius:50%;border:1px solid currentColor}#hud i.on{background:#fff;box-shadow:0 0 10px 2px #fff}
+#hud button{white-space:nowrap}
+body[data-m=surf]::before,body[data-m=surf]::after{content:"";position:fixed;z-index:2;inset:0 0 auto;height:130px;pointer-events:none;background:linear-gradient(#0009,#0000)}
+body[data-m=surf]::after{inset:auto 0 0;height:230px;background:linear-gradient(#0000,#000b)}
+</style>
+<canvas id="gl" aria-label="مشهد ثلاثي الأبعاد: اسحب للدوران، وقرّب إصبعيك للتكبير"></canvas>
+<div id="light"></div><div id="labels"></div>
+<header><b data-t="brand">النقطة</b>
+<button id="tJ" data-t="jT">الرحلة</button><button id="tW" data-t="wT">العوالم</button><button id="tE" data-t="eT">المقال</button><button id="snd" aria-pressed="false">صوت</button><button id="lng" lang="en">English</button></header>
+
+<section id="home"><h1 data-t="h1">النقطة والواحد</h1><p data-t="hp">في الظلام نقطة واحدة. ادخلها حتى تبلغ الذرة، ثم اكبُر حتى ترى الأكوان كلها نقطةً من جديد.</p>
+<div class="row"><button class="main" id="enter" data-t="enter">ادخل النقطة</button><button id="others" data-t="others">اكتشف نقاطًا أخرى</button></div></section>
+
+<section id="jour" class="panel" hidden><div><h2 id="sN"></h2><p id="sT"></p><p class="dim" id="sR"></p>
+<div class="row"><span class="scale" id="sS"></span><button id="play">أكمل الرحلة</button><button id="goW" data-t="goW" hidden>ادخل نقطة أخرى</button><button id="goE" data-t="goE" hidden>اقرأ المقال</button></div>
+<div class="row zoom"><button id="zi" aria-label="إلى الأصغر">−</button><input type="range" id="zr" min="-0.5" max="11" step="0.001" aria-label="المقياس من الذرة إلى النور"><button id="zo" aria-label="إلى الأكبر">+</button></div></div></section>
+
+<section id="map" class="panel" hidden><div><h2 data-t="mh">كل نقطة عالم</h2><p data-t="mp">اختر نقطة، أو اكتب أي اسم فيولد منه عالمه الخاص، والاسم نفسه يعيد العالم نفسه دائمًا.</p>
+<form id="wf" class="row"><input id="wname" maxlength="30" autocomplete="off" placeholder="اسم عالمك" aria-label="اسم العالم"><button class="main" data-t="gen">ولّد العالم</button><button type="button" id="rnd" data-t="rnd">نقطة عشوائية</button></form></div></section>
+
+<section id="glo" class="panel" hidden><div><h2 id="wN"></h2><p id="wT"></p><p class="dim" id="wF"></p>
+<div class="row"><button class="main" id="land" data-t="land">انزل إلى السطح</button><button id="nx" data-t="nx">عالم آخر</button><button id="bk" data-t="bk">كل النقاط</button></div></div></section>
+
+<section id="sur" class="panel" hidden><div><p id="uT"></p><div class="row"><button id="up" data-t="up">اصعد إلى الفضاء</button><button id="near" data-t="near">المخلوق التالي</button></div></div></section>
+<div id="say" hidden><b></b><span></span></div>
+<div id="hud" hidden><span id="hd"></span><button class="main" id="src" data-t="src" hidden>اتبع الأسئلة إلى مصدرها</button></div>
+<div id="veil"></div>
+
+<style>
+body.read header{background:#000}
+#ess{position:fixed;inset:68px 0 0;z-index:5;overflow-y:auto;background:#000;padding-top:0}
+#ess section{padding:clamp(34px,6vw,76px) max(20px,calc(50vw - 340px))}
+#ess h1{font:600 clamp(36px,8vw,60px)/1.12 var(--k);margin:0 0 14px;text-wrap:balance}
+#ess h2{font:600 clamp(27px,5vw,38px)/1.2 var(--k);margin:0 0 14px;text-wrap:balance}
+#ess p{font-size:22px;line-height:1.62;margin:0 0 16px}
+#ess section:first-child{padding-top:52px;text-align:center;min-height:62vh;display:flex;flex-direction:column;justify-content:center;background:radial-gradient(circle at 50% 24%,#fff 0 4px,#ffffff3a 5px,#ffffff10 40px,#0000 150px)}
+#ess section:first-child h1{margin-top:15vh}
+.q{font:700 clamp(25px,5vw,33px)/1.95 var(--q)!important;text-align:center;margin:22px 0!important}
+.q small{display:block;font:400 17px var(--m);opacity:.75}
+.tag{display:inline-block;line-height:1.5!important;font:500 15px var(--k);border:1px solid;border-radius:14px;padding:1px 11px;margin-inline-end:8px;white-space:nowrap}
+.s{color:#8fc7ff}.h{color:#5fc9bf}.r{color:#f0a8bb}.w{color:#f6f3ec}
+#ess .c1{background:#0a0c18}#ess .c2{background:#0c2a3c}#ess .c3{background:#0b4a4a}#ess .c3 .tag,#ess .c2 .tag{color:#fff}
+#ess .c4{background:#f3ead6;color:#17150f}#ess .c4 .tag{color:#17150f}#ess .c5{background:#fffdf6;color:#17150f;text-align:center}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:center;margin:10px 0 24px}
+.split svg{width:100%;display:block}.split output{font:600 clamp(26px,6vw,44px)/1.1 var(--k);display:block}
+.obj{border-top:1px solid #0003;padding:14px 0 2px}.obj b{font:600 21px/1.4 var(--k);display:block}
+@media(max-width:520px){.split{grid-template-columns:1fr}}
+</style>
+<article id="ess" hidden tabindex="-1">
+<div id="essAr" lang="ar" dir="rtl">
+<section><h1>من كثرة الآلهة إلى الواحد</h1><p>لنفترض أن في الوجود آلهةً لا نهاية لها، ثم لنمشِ بالفرض إلى آخره. هذا المقال يزعم أن آخر الطريق واحد.</p>
+<p class="dim">فيه أربعة أصوات، وُسم كل منها باسمه حتى لا يختلط الدليل بالصورة:<br><span class="tag s">علم</span><span class="tag h">حجة</span><span class="tag r">رمز</span><span class="tag w">وحي</span></p></section>
+
+<section class="c1"><h2>من يستيقظ كل صباح؟</h2>
+<p><span class="tag r">رمز</span>حين تنام نومًا عميقًا يغيب عنك العالم وتغيب أنت عن نفسك: صفر. ثم تستيقظ فتقول «أنا»، فإذا أنت واحد. لم تصنع هذه اليقظة، ولم تستأذنك. كل صباح دليل صغير على أن وعيك هبة لا ملك.</p>
+<p class="q">﴿اللَّهُ يَتَوَفَّى الْأَنفُسَ حِينَ مَوْتِهَا وَالَّتِي لَمْ تَمُتْ فِي مَنَامِهَا﴾<small>الزمر 42</small></p>
+<p><span class="tag s">علم</span>الدماغ لا يتوقف في النوم، فالنوم ليس موتًا بالمعنى الطبي. لكن التجربة الواعية تكاد تنطفئ في أعمق مراحله، ثم تعود. وكيف تنشأ التجربة من المادة سؤال لم يُحسم بعد.</p>
+<p><span class="tag h">حجة</span>ومن عرف أن له نفسًا لم يوجدها، سأل عمّن أوجدها. ومن هذا السؤال وُلدت أسماء كثيرة لصانع الكون. فلنأخذ الكثرة بجد، ولا نبدأ من الواحد، بل من اللانهاية.</p></section>
+
+<section class="c2"><h2>لنفترض ما لا نهاية له من الآلهة</h2>
+<p><span class="tag h">حجة</span>إله للبحر وإله للريح وإله لكل نجم، بلا آخر. والآن نسأل: ما الذي يميز الإله الأول من الثاني؟</p>
+<p>إن لم يتميزا بشيء فهما واحد سميناه مرتين. وإن تميز أحدهما بكمال ليس في الآخر، فالآخر ناقص، والناقص محتاج، والمحتاج ليس إلهًا. وإن كان لكل واحد حدّ يقف عنده، فمن رسم الحدود بينهم؟ الذي رسمها فوقهم جميعًا، وهو الذي كنا نبحث عنه.</p>
+<p>ثم هب أن إلهين أراد أحدهما أن تتحرك الذرة وأراد الآخر أن تسكن. لا يقع المرادان معًا. فإن نفذت إرادة واحد فهو الإله. وإن كانا لا يختلفان أبدًا لأن أحدهما لا يقدر أن يخالف، فقد عاد الأمر إلى إرادة واحدة. هذا ما سماه المتكلمون «دليل التمانع».</p>
+<p class="q">﴿لَوْ كَانَ فِيهِمَا آلِهَةٌ إِلَّا اللَّهُ لَفَسَدَتَا﴾<small>الأنبياء 22</small></p>
+<p><span class="tag s">علم</span>وما نرصده لا يشبه مملكة مقسّمة. ضوء المجرات البعيدة يحمل بصمات العناصر نفسها التي في مختبراتنا، والقوانين المعروفة تصف قريب الكون وبعيده بلغة واحدة. وحدة القانون لا تثبت وحدة الخالق وحدها، لكنها ما كنا نتوقعه لو كان واحدًا.</p>
+<p><span class="tag w">وحي</span>أما كثرة الأسماء فليست كثرة في المسمّى: ﴿قُلِ ادْعُوا اللَّهَ أَوِ ادْعُوا الرَّحْمَٰنَ ۖ أَيًّا مَّا تَدْعُوا فَلَهُ الْأَسْمَاءُ الْحُسْنَىٰ﴾ (الإسراء 110).</p></section>
+
+<section class="c2"><h2>وماذا لو كان الكون نفسه واعيًا؟</h2>
+<p><span class="tag h">حجة</span>لنفترض أن الكون كائن واعٍ يؤدي مهمة. هذا الفرض لا يهرب من الواحد بل يقترب منه: فقد جمعنا الكثرة كلها في وعي واحد. لكنه لا يصل. فالكون يتمدد ويبرد ويتغير، وما يتغير ينتقل من حال لم يخترها إلى حال تأتيه. ومن له مهمة فقد كُلّف بها. فالكون الواعي، إن وُجد، عبدٌ كبير يسبّح، لا ربّ يُعبد.</p>
+<p class="q">﴿وَإِن مِّن شَيْءٍ إِلَّا يُسَبِّحُ بِحَمْدِهِ وَلَٰكِن لَّا تَفْقَهُونَ تَسْبِيحَهُمْ﴾<small>الإسراء 44</small></p></section>
+
+<section class="c3"><h2>الواحد الذي تؤول إليه الأعداد</h2>
+<p><span class="tag r">رمز</span>كل عدد طبيعي مبني من الواحد: خمسة هي واحد كُرّر خمس مرات. والواحد يقسم كل عدد ولا يقسمه إلا نفسه. واقسم أي عدد غير الصفر على نفسه تعُد إلى الواحد.</p>
+<p>وهذه صورة للكثرة اللانهائية: أعطِ الإله الأول نصف الملك، والثاني نصف ما بقي، والثالث نصف ما بقي، وهكذا بلا نهاية.</p>
+<div class="split"><svg id="sq" viewBox="0 0 256 256" role="img" aria-label="مربع يُقسم أنصافًا متتالية"></svg><div><label for="gn">عدد الآلهة المفترضة: <b id="gt"></b></label><input type="range" id="gn" min="1" max="24" value="5"><span>مجموع ما يملكون</span><output id="go"></output><p id="gx" class="dim" style="color:#d6efec"></p></div></div>
+<p>مهما زاد عدد الشركاء فلن يزيد الملك. الملك كان واحدًا قبل القسمة، والكثرة لم تكن إلا خطوطًا رسمناها عليه.</p>
+<p><span class="tag h">حجة</span>لكن حذارِ: الله ليس واحدًا كالعدد الأول في سلسلة يأتي بعده اثنان. قال علماء التوحيد إنه واحد لا من جهة العدد، بل بمعنى أنه لا شريك له ولا جزء له ولا مثيل. الرقم 1 إشارة إليه في لغتنا، وليس هو.</p></section>
+
+<section class="c3"><h2>أزليّ في العلم، حادث في الوجود</h2>
+<p><span class="tag w">وحي</span>في صحيح البخاري: «كان الله ولم يكن شيء غيره». فلا أزلي مع الله. فكيف نقول إن للإنسان أزلًا؟</p>
+<p><span class="tag h">حجة</span>علم الله أزلي، لا يسبقه جهل ولا يطرأ عليه جديد. فأنت، بكل لحظاتك، معلوم له قبل أن تكون. هذا هو أزلك: أزل في علمه، لا أزل في ذاتك. ثم أراد، فخرج المعلوم إلى الوجود. كالقصيدة في قلب الشاعر قبل أن تُكتب، مع فارق أن علم الله لا يتكوّن شيئًا بعد شيء كأفكارنا.</p>
+<p class="q">﴿وَإِذَا قَضَىٰ أَمْرًا فَإِنَّمَا يَقُولُ لَهُ كُن فَيَكُونُ﴾<small>البقرة 117</small></p>
+<p>وفي هذا العلم الأزلي بهجة الإبداع وسعته: تنانين الخيال وحيتان السماء كلها ممكنات يعلمها. لكن الخلق ليس مزاحًا ولا عبثًا: ﴿وَمَا خَلَقْنَا السَّمَاءَ وَالْأَرْضَ وَمَا بَيْنَهُمَا لَاعِبِينَ﴾ (الأنبياء 16).</p></section>
+
+<section class="c3"><h2>الله بعلم، والنقطة فيض</h2>
+<p><span class="tag s">علم</span>كان الكون المرصود قبل نحو 13.8 مليار سنة شديد الحرارة والكثافة، ثم تمدد وبرد. وبعد نحو 380 ألف سنة صار شفافًا فانطلق أقدم ضوء نرصده اليوم. ثم مرّ زمن مظلم حتى أضاءت النجوم الأولى. هل بدأ كل شيء من نقطة حقًّا؟ لا نعرف، فمعادلاتنا تتوقف قبل أن نصل إليها.</p>
+<p><span class="tag r">رمز</span>أما نقطتنا فصورة: لا طول لها ولا عرض، ومنها يبدأ كل خط. النقطة ليست الله. النقطة أول ما يظهر من جوده.</p>
+<p><span class="tag h">حجة</span>قال الفارابي وابن سينا إن العالم يفيض عن الأول كما يفيض النور عن الشمس. واعترض الغزالي: الشمس لا تختار أن تضيء، والله يختار. فإن أخذنا كلمة «الفيض» فلنأخذها بهذا القيد: فيض بعلم وإرادة، لا فيض اضطرار.</p></section>
+
+<section class="c4"><h2>في كل حي سؤال</h2>
+<p><span class="tag w">وحي</span>﴿وَنَفَخْتُ فِيهِ مِن رُّوحِي﴾ (الحجر 29). والروح هنا مضافة إلى الله إضافة تشريف وملك، كما نقول «بيت الله»، وليست جزءًا منه حلّ في خلقه. ولما سُئل النبي ﷺ عنها جاء الجواب: ﴿قُلِ الرُّوحُ مِنْ أَمْرِ رَبِّي﴾ (الإسراء 85).</p>
+<p><span class="tag h">حجة</span>بهذا المعنى يخوض كل حي تجربة الإدراك من نافذته: الطير من جناحه، والحوت من عمقه، والإنسان من سؤاله. والعوالم التي تزورها في هذا الموقع خيال، لكنها تسأل السؤال الحقيقي الوحيد: من أين أتيت؟</p>
+<p class="q">﴿وَمِنْ آيَاتِهِ خَلْقُ السَّمَاوَاتِ وَالْأَرْضِ وَمَا بَثَّ فِيهِمَا مِن دَابَّةٍ﴾<small>الشورى 29</small></p></section>
+
+<section class="c4"><h2>أين يمكن أن تُنقض هذه الحجة؟</h2>
+<p>الفكرة التي لا تحتمل الاعتراض لا تستحق الدفاع. هذه أقوى الاعتراضات، ومعها ما أراه جوابًا.</p>
+<div class="obj"><b>الآلهة قد تتعاون فلا تتصادم.</b><p>صحيح، والتعاون يضعف صورة النزاع. لكنه لا يجيب عن سؤال التمييز: ما الذي يجعلهم اثنين إن تساووا في كل كمال؟ هنا تقف الحجة أو تسقط، وفيها يناقش الفلاسفة إلى اليوم.</p></div>
+<div class="obj"><b>خصائص الرقم 1 لا تثبت شيئًا عن الله.</b><p>أوافق. هي لغة تقرّب المعنى، وليست برهانًا. ومن أراد البرهان فليطلبه في حجة التمييز والاحتياج، لا في الأعداد.</p></div>
+<div class="obj"><b>ربما الكون موجود بلا سبب.</b><p>هذا موقف قال به فلاسفة جادون. وجوابي أن ما كان يمكن ألا يكون يطلب تفسيرًا، والتوقف عند الكون اختيار لا ضرورة. لكنه يبقى جوابًا فلسفيًا، والفيزياء وحدها لا تحسمه.</p></div>
+<div class="obj"><b>الوصول إلى واحد ليس وصولًا إلى إله الإسلام.</b><p>نعم. العقل يوصلك إلى باب الواحد، أما أن تعرفه حيًّا رحيمًا سميعًا فهذا من الوحي والتجربة والإيمان.</p></div></section>
+
+<section class="c5"><h2>ثم امتلأت النقطة نورًا</h2>
+<p>بدأنا من ما لا نهاية من الآلهة، فسقطت الحدود بينها واحدًا بعد آخر. وبدأنا من ذرة، فكبرنا حتى صارت الأكوان كلها نقطة. الطريقان التقيا.</p>
+<p class="q">﴿هُوَ الْأَوَّلُ وَالْآخِرُ وَالظَّاهِرُ وَالْبَاطِنُ ۖ وَهُوَ بِكُلِّ شَيْءٍ عَلِيمٌ﴾<small>الحديد 3</small></p>
+<p>وكل ما رأيته هنا من نور ونقاط صورٌ من صنع بشر، والله ﴿لَيْسَ كَمِثْلِهِ شَيْءٌ﴾ (الشورى 11).</p>
+<div class="row" style="justify-content:center"><button data-a="again" style="background:#17150f;color:#fffdf6">عد إلى النقطة</button><button data-a="e2w" style="background:none;border-color:#17150f">زر العوالم</button></div></section>
+</div>
+<div id="essEn" lang="en" dir="ltr" hidden>
+<section><h1>From many gods to the One</h1><p>Suppose existence holds gods without end, then follow that supposition all the way. This essay claims that the road ends at one.</p>
+<p class="dim">It speaks in four voices, each marked by name so that evidence is never confused with imagery:<br><span class="tag s">Science</span><span class="tag h">Argument</span><span class="tag r">Symbol</span><span class="tag w">Revelation</span></p></section>
+<section class="c1"><h2>Who wakes up each morning?</h2>
+<p><span class="tag r">Symbol</span>In deep sleep the world is absent from you, and you are absent from yourself: zero. Then you wake and say “I”, and you are one. You did not make this waking, and it did not ask your permission. Every morning is a small sign that your awareness is a gift and not a possession.</p>
+<p class="q" lang="ar" dir="rtl">﴿اللَّهُ يَتَوَفَّى الْأَنفُسَ حِينَ مَوْتِهَا وَالَّتِي لَمْ تَمُتْ فِي مَنَامِهَا﴾<small lang="en" dir="ltr">God takes souls at the time of their death, and those that have not died, in their sleep. (39:42)</small></p>
+<p><span class="tag s">Science</span>The brain does not stop during sleep, so sleep is not death in the medical sense. But conscious experience nearly goes out in its deepest stages, then returns. How experience arises from matter is still an open question.</p>
+<p><span class="tag h">Argument</span>Whoever learns that he has a self he did not create will ask who created it. From that question came many names for the maker of the universe. So let us take the many seriously, and begin not from one but from infinity.</p></section>
+<section class="c2"><h2>Suppose there are infinitely many gods</h2>
+<p><span class="tag h">Argument</span>A god for the sea, a god for the wind, a god for every star, without end. Now we ask: what tells the first god apart from the second?</p>
+<p>If nothing does, they are one being we named twice. If one has a perfection the other lacks, then the other is lacking, what is lacking is in need, and what is in need is not God. And if each has a border where he stops, who drew the borders? Whoever drew them stands above them all, and he is the one we were looking for.</p>
+<p>Now imagine that one god wills an atom to move and another wills it to stay still. Both cannot happen. If only one will is carried out, that one is God. If they never differ because one of them is unable to oppose, we are back to a single will. Muslim theologians called this the argument from mutual hindrance.</p>
+<p class="q" lang="ar" dir="rtl">﴿لَوْ كَانَ فِيهِمَا آلِهَةٌ إِلَّا اللَّهُ لَفَسَدَتَا﴾<small lang="en" dir="ltr">Had there been gods in heaven and earth other than God, both would have fallen into ruin. (21:22)</small></p>
+<p><span class="tag s">Science</span>What we observe does not look like a divided kingdom. Light from distant galaxies carries the fingerprints of the same elements found in our laboratories, and the known laws describe near and far in one language. One law does not by itself prove one creator, but it is what we would expect if there were one.</p>
+<p><span class="tag w">Revelation</span>Many names do not mean many beings: “Call upon God, or call upon the Most Merciful. Whichever you call upon, His are the most beautiful names.” (17:110)</p></section>
+<section class="c2"><h2>What if the universe itself is conscious?</h2>
+<p><span class="tag h">Argument</span>Suppose the universe is a conscious being carrying out a task. This does not escape the One. It comes closer, because it gathers all the many into a single awareness. But it does not arrive. The universe expands, cools and changes, and whatever changes passes from a state it did not choose into a state that comes to it. Whoever has a task was given one. So a conscious universe, if there is one, is a great servant giving praise. It is not a lord to be worshipped.</p>
+<p class="q" lang="ar" dir="rtl">﴿وَإِن مِّن شَيْءٍ إِلَّا يُسَبِّحُ بِحَمْدِهِ وَلَٰكِن لَّا تَفْقَهُونَ تَسْبِيحَهُمْ﴾<small lang="en" dir="ltr">There is nothing that does not glorify Him with praise, but you do not understand their glorification. (17:44)</small></p></section>
+<section class="c3"><h2>The one to which numbers return</h2>
+<p><span class="tag r">Symbol</span>Every natural number is built from one: five is one repeated five times. One divides every number, and only itself divides it. Divide any number except zero by itself and you return to one.</p>
+<p>Here is a picture of endless multiplicity. Give the first god half of the kingdom, the second half of what remains, the third half of what remains after that, and so on forever.</p>
+<div class="split"><svg id="sq2" viewBox="0 0 256 256" role="img" aria-label="A square divided into successive halves"></svg><div><label for="gn2">Number of supposed gods: <b id="gt2"></b></label><input type="range" id="gn2" min="1" max="24" value="5"><span>Total they own</span><output id="go2"></output><p id="gx2" class="dim" style="color:#d6efec"></p></div></div>
+<p>However many partners you add, the kingdom does not grow. It was one before the division, and the many were only lines we drew across it.</p>
+<p><span class="tag h">Argument</span>But take care. God is not one in the way the first number of a series is one, with two coming after it. Scholars of tawhid, God’s oneness, said that He is one not by count. He has no partner, no parts and no equal. The number 1 points to Him in our language. It is not Him.</p></section>
+<section class="c3"><h2>Eternal in knowledge, new in existence</h2>
+<p><span class="tag w">Revelation</span>In Sahih al-Bukhari: “God was, and there was nothing other than Him.” Nothing is eternal alongside God. How then can we say that the human has something of eternity?</p>
+<p><span class="tag h">Argument</span>God’s knowledge is eternal. No ignorance came before it and nothing new is added to it. So you, with all your moments, were known to Him before you were. That is your eternity: in His knowledge, not in yourself. Then He willed, and what was known came into existence. It is like a poem in the poet’s heart before it is written, except that God’s knowledge does not form piece by piece as our thoughts do.</p>
+<p class="q" lang="ar" dir="rtl">﴿وَإِذَا قَضَىٰ أَمْرًا فَإِنَّمَا يَقُولُ لَهُ كُن فَيَكُونُ﴾<small lang="en" dir="ltr">When He decrees a matter, He only says to it “Be”, and it is. (2:117)</small></p>
+<p>In that eternal knowledge there is the delight and breadth of creation. Imagined dragons and whales of the sky are all possibilities He knows. But creation is neither a joke nor in vain: “We did not create heaven and earth and what lies between them in play.” (21:16)</p></section>
+<section class="c3"><h2>God knows, and the point overflows</h2>
+<p><span class="tag s">Science</span>About 13.8 billion years ago the observable universe was extremely hot and dense, then it expanded and cooled. After about 380,000 years it became transparent and released the oldest light we can detect today. A dark age followed until the first stars were lit. Did it all truly begin from a point? We do not know. Our equations stop before we get there.</p>
+<p><span class="tag r">Symbol</span>Our point is an image. It has no length and no width, and every line begins from it. The point is not God. It is the first thing to appear from His generosity.</p>
+<p><span class="tag h">Argument</span>Al-Farabi and Ibn Sina said that the world flows from the First as light flows from the sun. Al-Ghazali objected that the sun does not choose to shine, while God chooses. If we use the word “overflow”, let us use it with that condition: it flows by knowledge and will, not by necessity.</p></section>
+<section class="c4"><h2>There is a question in every living thing</h2>
+<p><span class="tag w">Revelation</span>“And I breathed into him of My spirit.” (15:29) The spirit is ascribed to God here in honour and ownership, as we say “the house of God”. It is not a piece of Him placed in His creation. When the Prophet, peace be upon him, was asked about it, the answer came: “Say: the spirit belongs to the command of my Lord.” (17:85)</p>
+<p><span class="tag h">Argument</span>In this sense every living thing meets awareness through its own window: the bird through its wing, the whale through its depth, the human through his question. The worlds you visit here are imaginary, but they ask the one real question: where did I come from?</p>
+<p class="q" lang="ar" dir="rtl">﴿وَمِنْ آيَاتِهِ خَلْقُ السَّمَاوَاتِ وَالْأَرْضِ وَمَا بَثَّ فِيهِمَا مِن دَابَّةٍ﴾<small lang="en" dir="ltr">Among His signs is the creation of the heavens and the earth, and the living creatures He has spread through both. (42:29)</small></p></section>
+<section class="c4"><h2>Where could this argument fail?</h2>
+<p>An idea that cannot bear objection does not deserve defence. These are the strongest objections, with what I see as the answers.</p>
+<div class="obj"><b>The gods might cooperate and never clash.</b><p>True, and cooperation weakens the picture of conflict. But it does not answer the question of difference: what makes them two if they are equal in every perfection? The argument stands or falls here, and philosophers still debate it.</p></div>
+<div class="obj"><b>The properties of the number 1 prove nothing about God.</b><p>I agree. They are a language that brings the meaning closer, not a proof. Whoever wants proof should look to the argument from difference and need, not to numbers.</p></div>
+<div class="obj"><b>Perhaps the universe exists without a cause.</b><p>Serious philosophers have held this. My answer is that whatever might not have existed calls for an explanation, and stopping at the universe is a choice, not a necessity. Still, this is a philosophical answer, and physics alone does not settle it.</p></div>
+<div class="obj"><b>Reaching one is not the same as reaching the God of Islam.</b><p>Yes. Reason brings you to the door of the One. To know Him as living, merciful and hearing comes from revelation, experience and faith.</p></div></section>
+<section class="c5"><h2>Then the point filled with light</h2>
+<p>We began with endless gods, and the borders between them fell one after another. We began with an atom, and grew until all the universes were a point. The two roads met.</p>
+<p class="q" lang="ar" dir="rtl">﴿هُوَ الْأَوَّلُ وَالْآخِرُ وَالظَّاهِرُ وَالْبَاطِنُ ۖ وَهُوَ بِكُلِّ شَيْءٍ عَلِيمٌ﴾<small lang="en" dir="ltr">He is the First and the Last, the Manifest and the Hidden, and He has knowledge of all things. (57:3)</small></p>
+<p>Every light and point you saw here is an image made by human hands, and “nothing is like Him.” (42:11)</p>
+<p class="dim" style="color:#5b564a">Verse numbers refer to the Qur’an. The English gives the meaning in this site’s own words and is not an established translation.</p>
+<div class="row" style="justify-content:center"><button data-a="again" style="background:#17150f;color:#fffdf6">Return to the point</button><button data-a="e2w" style="background:none;border-color:#17150f">Visit the worlds</button></div></section></div>
+</article>
+<script src="data.js"></script><script src="lang.js"></script><script src="engine.js"></script><script src="creatures.js"></script><script src="app.js"></script>
+</body></html>
