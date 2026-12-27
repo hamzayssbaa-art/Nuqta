@@ -88,7 +88,7 @@ function pick(o){scene.pick=o;const s=$('say');if(!o){s.hidden=true;return}const
 
 /* ---------- الواجهة ---------- */
 function show(){document.body.dataset.m=mode;for(const[id,m]of[['home','home'],['jour','jour'],['map','map'],['glo','globe'],['sur','surf']])$(id).hidden=mode!==m;$('hud').hidden=mode!=='surf';if(mode!=='surf')$('say').hidden=true;
- $('tJ').setAttribute('aria-current',!hopen&&(mode==='jour'||mode==='home'));$('tW').setAttribute('aria-current',!hopen&&/map|globe|surf/.test(mode));$('tE').setAttribute('aria-current',hopen);LB.forEach(b=>b.hidden=mode!=='map'||hopen);if(mode!=='jour'&&mode!=='home'){$('light').style.opacity=0}lit()}
+ $('tJ').setAttribute('aria-current',!hopen&&(mode==='jour'||mode==='home'));$('tH').setAttribute('aria-current',!hopen&&mode==='harbor');typeof HB!=='undefined'&&HB.ui(mode==='harbor'&&!hopen);$('tW').setAttribute('aria-current',!hopen&&/map|globe|surf/.test(mode));$('tE').setAttribute('aria-current',hopen);LB.forEach(b=>b.hidden=mode!=='map'||hopen);if(mode!=='jour'&&mode!=='home'){$('light').style.opacity=0}lit()}
 function lit(){document.body.classList.toggle('lit',!hopen&&mode==='jour'&&J.z>10.62)}
 let busy=0;function veil(f){const id=++busy;$('veil').className='on';setTimeout(()=>{if(id!==busy)return;f();show();requestAnimationFrame(()=>requestAnimationFrame(()=>$('veil').className=''))},calm?0:360)}
 function setHash(h){try{history.replaceState(null,'',h?'#'+h:location.pathname+location.search)}catch(e){}}
@@ -114,6 +114,12 @@ $('wf').onsubmit=e=>{e.preventDefault();const v=$('wname').value.trim();v?toWorl
 $('rnd').onclick=$('nx').onclick=()=>toWorld(floor(random()*1e8)+1000);$('land').onclick=toSurf;$('up').onclick=()=>toWorld(cw.seed,cw.name);
 $('near').onclick=()=>{const a=scene.an;scene.n=(scene.n+1)%a.length;const o=a[(scene.n*5)%a.length]===scene.pick?a[scene.n]:a[(scene.n*5)%a.length];pick(o)};
 $('src').onclick=()=>toJour(5,11,16);
+
+/* ---------- عوالم الحكايات: تُحمَّل عند الدخول فقط ---------- */
+let tales=null;const env={get lang(){return lang},get dpr(){return dpr},calm};
+function needTales(){return tales||(tales=new Promise((ok,no)=>{const f=['toon.js','hero.js','story-data.js','story.js','harbor.js'];let i=0;const nx=()=>{if(i>=f.length)return ok();const s=document.createElement('script');s.src=f[i++]+'?v=1';s.onload=nx;s.onerror=e=>{tales=null;no(e)};document.head.append(s)};nx()}))}
+function toHarbor(){if(!ok)return;if(hopen)ess(false);$('veil').className='on';needTales().then(()=>go('harbor',()=>{setHash('harbor');HB.enter(env)})).catch(e=>{console.error(e);$('veil').className=''})}
+$('tH').onclick=$('tales').onclick=toHarbor;
 
 /* ---------- اللمس والحركة ---------- */
 const ptr=new Map;let pin=0,dn=null;
@@ -170,7 +176,7 @@ function step(dt){time+=calm&&mode!=='surf'?0:dt;if(!ptr.size){cam.yaw+=cam.vy;c
  if(cam.tdist)cam.dist=lerp(cam.dist,cam.tdist,calm?1:1-Math.exp(-dt*3));
  if(J.anim){const a=J.anim;a.t+=dt/a.d;const u=cl(a.t,0,1),e=a.d>4?(u<.08?u*u*6.25/1.0*.5+u*0.0:0,u*u*(3-2*u)*.35+u*.65):u*u*(3-2*u);J.z=lerp(a.a,a.b,e);if(u>=1)J.anim=null}
  gl.clearColor(0,0,0,1);gl.depthMask(true);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
- if(mode==='home'||mode==='jour')drawJ();else if(mode==='map')drawMap();else if(mode==='globe')drawGlobe();else drawSurf(dt);if(mode==='jour')caption();tone()}
+ if(mode==='home'||mode==='jour')drawJ();else if(mode==='map')drawMap();else if(mode==='globe')drawGlobe();else if(mode==='harbor')HB.frame(dt);else drawSurf(dt);if(mode==='jour')caption();tone()}
 /* ---------- صوت ---------- */
 let AC,osc;const sndT=()=>$('snd').textContent=osc&&osc.on?t().off:t().on;$('snd').onclick=async()=>{try{if(!AC){AC=new AudioContext;const g=AC.createGain(),f=AC.createBiquadFilter();f.frequency.value=520;g.gain.value=0;f.connect(g).connect(AC.destination);osc=[1,1.5,2.01,3].map((m,i)=>{const o=AC.createOscillator(),q=AC.createGain();o.type=i%2?'sine':'triangle';q.gain.value=.3/(i+1);o.connect(q).connect(f);o.start();return[o,m]});osc.g=g}await AC.resume();osc.on=!osc.on;osc.g.gain.setTargetAtTime(osc.on?.11:0,AC.currentTime,.5);$('snd').setAttribute('aria-pressed',!!osc.on);sndT()}catch(e){$('snd').hidden=true}};
 function tone(){if(!osc||!osc.on)return;const b=mode==='jour'?190*pow(2,-J.z/6):mode==='surf'?82+cw.seed%5*9:65;for(const[o,m]of osc)o.frequency.setTargetAtTime(b*m,AC.currentTime,.4)}
@@ -182,11 +188,11 @@ for(const x of['','2']){$('gn'+x).oninput=()=>half(x);half(x)}
 
 /* ---------- اللغة ---------- */
 function relang(){const d=document.documentElement;d.lang=lang;d.dir=en()?'ltr':'rtl';document.title=t().title;document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t()[e.dataset.t]);$('wname').placeholder=t().ph;$('wname').setAttribute('aria-label',t().ph);$('lng').textContent=t().other;$('lng').lang=en()?'ar':'en';
- cv.setAttribute('aria-label',t().canvas);for(const i of['zi','zo','zr'])$(i).setAttribute('aria-label',t()[i]);$('essAr').hidden=en();$('essEn').hidden=!en();LB.forEach((b,i)=>b.textContent=kn(i));cap=-1;card();hud();sayT();sndT()}
+ cv.setAttribute('aria-label',t().canvas);for(const i of['zi','zo','zr'])$(i).setAttribute('aria-label',t()[i]);$('essAr').hidden=en();$('essEn').hidden=!en();LB.forEach((b,i)=>b.textContent=kn(i));cap=-1;card();hud();sayT();sndT();typeof HB!=='undefined'&&HB.relang()}
 $('lng').onclick=()=>{lang=en()?'ar':'en';try{localStorage.nlang=lang}catch(e){}const p=$('ess').scrollTop/($('ess').scrollHeight||1);relang();if(hopen)$('ess').scrollTop=p*$('ess').scrollHeight};
 relang();
 
-function route(){const h=location.hash.slice(1),m=h.match(/^world-(\d{1,9})$/);if(h==='essay')ess(true);else if(h==='worlds')toMap();else if(m)toWorld(+m[1])}
+function route(){const h=location.hash.slice(1),m=h.match(/^world-(\d{1,9})$/);if(h==='essay')ess(true);else if(h==='worlds')toMap();else if(h==='harbor')toHarbor();else if(m)toWorld(+m[1])}
 addEventListener('hashchange',route);
 show();if(ok){route();requestAnimationFrame(frame)}else{$('home').querySelector('p').textContent=t().nogl;$('enter').hidden=$('others').hidden=true;$('tJ').hidden=$('tW').hidden=true;const b=document.createElement('button');b.className='main';b.textContent=t().goE;b.onclick=()=>ess(true);$('home').querySelector('.row').append(b)}
 }
