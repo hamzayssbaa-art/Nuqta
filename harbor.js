@@ -188,7 +188,7 @@ const DAY={
  jaber:[[.25,.8,0,0,0,'porter'],[.8,.25,-80,-.4,0,'home']],
  taym:[[.3,.8,20,-14,0,'play'],[.8,.3,40,-.4,0,'home']],jood:[[.3,.8,20,-14,0,'play'],[.8,.3,40,-.4,0,'home']]};
 let npcs=[],hero,S,tday=.7,clock=0,wet=0,wetT=0,litT=0,lit=0,giant=0,scn='out';
-function mkNpc(id){const c=CHAR.make(LOOK[id]);return{id,c,x:0,z:0,y:Y0,h:0,ph:0,mv:0,path:null,pi:0,spot:-1,act:'idle',hid:0,blink:0,bt:2+Math.random()*3,talk:0,wait:0}}
+function mkNpc(id){const c=CHAR.make(LOOK[id]);return{id,c,x:0,z:0,y:Y0,h:0,ph:0,mv:0,run:0,path:null,pi:0,spot:-1,act:'idle',hid:0,blink:0,bt:2+Math.random()*3,talk:0,wait:0}}
 /* ---------- البحث عن طريق ---------- */
 function astar(sx,sz,tx_,tz){const S2=2,W2=GW/S2,H2=GH/S2,ok=(i,j)=>i>=0&&j>=0&&i<W2&&j<H2&&G[(j*S2)*GW+i*S2]===1&&G[(j*S2+1)*GW+i*S2+1]===1;
  const a=floor(ix(sx)/S2),b=floor(iz(sz)/S2),c=floor(ix(tx_)/S2),d=floor(iz(tz)/S2);if(!ok(c,d))return null;const N=W2*H2,gs=new Float32Array(N).fill(1e9),from=new Int32Array(N).fill(-1),hp=[],hv=[];
@@ -284,7 +284,7 @@ function nearest(){if(TALE.busy()||scn==='cine')return null;const d=(x,z)=>Math.
 function moveHero(dt){let mx=0,mz=0,run=0;if(stick){mx=stick.jx;mz=stick.jy;run=stick.run}
  const kx=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0),kz=(keys.KeyS||keys.ArrowDown?1:0)-(keys.KeyW||keys.ArrowUp?1:0);if(kx||kz){mx=kx;mz=kz;run=keys.ShiftLeft||keys.ShiftRight?1:0;const l=Math.hypot(mx,mz);mx/=l;mz/=l}
  if(TALE.busy()||scn==='cine'){mx=mz=0}
- const c=cos(cam.yaw),s=sin(cam.yaw);let vx=c*mx-s*mz,vz=-s*mx-c*mz;const m=Math.hypot(vx,vz);
+ const c=cos(cam.yaw),s=sin(cam.yaw);let vx=c*mx+s*mz,vz=-s*mx+c*mz;const m=Math.hypot(vx,vz);
  if(hero.goal&&!m&&!TALE.busy()){const g=hero.goal,dx=g[0]-hero.x,dz=g[1]-hero.z,d=Math.hypot(dx,dz);if(d<2.2){hero.goal=null;if(g[2])talk(g[2].id)}else{vx=dx/d;vz=dz/d}}else if(m)hero.goal=null;
  const mm=Math.hypot(vx,vz);hero.mv=lerp(hero.mv,mm?1:0,min(1,dt*8));hero.run=lerp(hero.run,run&&mm?1:0,min(1,dt*5));
  if(mm){const sp=(2.4+hero.run*3.4)*min(1,mm),nx=hero.x+vx/mm*sp*dt,nz=hero.z+vz/mm*sp*dt,ok=(x,z)=>scn==='in'?inRoom(x,z):scn==='top'?true:free(x,z);
