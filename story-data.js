@@ -84,3 +84,21 @@ ch1:{
   exit:['خروج','Leave'],cont:['[[تابع|تابعي]] القصة','Continue the story'],restart:['[[ابدأ|ابدئي]] من جديد','Start over'],qs:n=>[`الأسئلة: ${n}`,`Questions: ${n}`],run:['[[اركض|اركضي]]','Run'],
   saved:['حُفظ تقدّمك','Progress saved'],load:['جارٍ تحميل الميناء…','Loading the harbor…'],house:['دار الحكايات','House of Tales'],light:['المنارة','The lighthouse'],
   help:['[[اسحب|اسحبي]] بإصبع على يسار الشاشة [[لتمشي|لتمشي]]، [[وأبعد|وأبعدي]] إصبعك [[لتركض|لتركضي]]. [[واسحب|واسحبي]] على يمينها [[لتدير|لتديري]] الكاميرا.','Drag on the left of the screen to walk, further to run. Drag on the right to turn the camera.']}}};
+// نصوص مشتركة بين العوالم. Strings shared by every world.
+TALES.ui=Object.assign(TALES.ch1.ui,{title:['حكايات النقطة والواحد','Tales of the Point and the One'],pick:TALES.ch1.pick,m:TALES.ch1.m,f:TALES.ch1.f,got:TALES.ch1.got,
+ fly:['[[طِر|طيري]]','Fly'],seaMap:['خريطة البحر','Sea map'],here:['أنت هنا','You are here'],soon:['قريبًا','Coming soon'],close:['إغلاق','Close'],
+ isl:{harbor:['ميناء الحكايات','The Harbor of Tales'],giants:['مدن العمالقة النائمين','Cities of the Sleeping Giants'],tower:['برج المرايا','The Tower of Mirrors'],isles:['أرخبيل الرحّالة','The Travelers’ Archipelago']},
+ sailing:[['السفينة تشق البحر الكبير…','The ship cuts across the great sea…'],['والفانوس يضيء بأسئلتك في الظلام.','Your lantern glows with your questions in the dark.']],
+ gotWing:['[[أخذت|أخذتِ]] جناح الريح: [[اضغط|اضغطي]] «طِر» مطوّلًا لتصعد، [[واتركه|واتركيه]] لتنزلق.','You have the Wind Wing: hold “Fly” to rise, let go to glide.'],
+ splash:['سقطة في الماء! [[عدت|عدتِ]] إلى أقرب برّ.','Splash! Back to the nearest dry land.'],
+ helpFly:['[[اضغط|اضغطي]] «طِر» مطوّلًا أو مفتاح المسافة لتصعد، [[واتركه|واتركيه]] لتنزلق.','Hold “Fly” or Space to rise; let go to glide.']});
+// ميناء الحكايات بعد الفصل الأول: الإبحار. The harbor after chapter 1: setting sail.
+TALES.harbor2={
+ obj:{sail:['[[تحدّث|تحدّثي]] إلى الريّسة غيداء عند الرصيف','Talk to Captain Ghaida on the pier'],map:['[[افتح|افتحي]] خريطة البحر 🧭 [[لتبحر|لتبحري]]','Open the sea map 🧭 to set sail']},
+ back:['[[عدت|عدتِ]] إلى ميناء الحكايات.','Back at the Harbor of Tales.'],
+ d:{ghaidaSail:[{if:'sailOffered',then:[['ghaida','الريح ما زالت تهبّ من جهة العمالقة. [[افتح|افتحي]] خريطة البحر حين [[تشاء|تشائين]].','The wind still blows from the giants. Open the sea map whenever you like.']],else:[
+  ['ghaida','حين اشتعلت المنارة، رأيتُ ما [[رأيته|رأيتِه]]: مدنًا كاملة على ظهور عمالقة نائمين.','When the lighthouse lit, I saw what you saw: whole cities on the backs of sleeping giants.'],
+  ['ghaida','أبحرت في هذا البحر ثلاثين سنة، وكنت أظنها جبالًا.','I’ve sailed this sea for thirty years. I thought they were mountains.'],
+  ['ghaida','ومنذ تلك الليلة والريح تهبّ من جهتهم، كأنها تنادي أحدًا.','Since that night the wind has blown from their side, as if it’s calling someone.'],
+  ['ghaida','سفينتي جاهزة. هذه بوصلة البحر، وحين [[تشاء|تشائين]] نبحر.','My ship is ready. Here is the sea compass. We sail whenever you like.',{fx:'travel'}],
+  ['sys','[[اضغط|اضغطي]] 🧭 أعلى الشاشة لتفتح خريطة البحر.','Tap 🧭 at the top of the screen to open the sea map.',{fx:'f:sailOffered'}]]}]}};

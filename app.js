@@ -117,7 +117,7 @@ $('src').onclick=()=>toJour(5,11,16);
 
 /* ---------- عوالم الحكايات: تُحمَّل عند الدخول فقط ---------- */
 let tales=null;const env={get lang(){return lang},get dpr(){return dpr},calm};
-function needTales(){return tales||(tales=new Promise((ok,no)=>{const f=['toon.js','hero.js','story-data.js','story.js','harbor.js'];let i=0;const nx=()=>{if(i>=f.length)return ok();const s=document.createElement('script');s.src=f[i++]+'?v=1';s.onload=nx;s.onerror=e=>{tales=null;no(e)};document.head.append(s)};nx()}))}
+function needTales(){return tales||(tales=new Promise((ok,no)=>{const f=['toon.js','hero.js','story-data.js','story.js','tales.js','w-harbor.js'];let i=0;const nx=()=>{if(i>=f.length)return ok();const s=document.createElement('script');s.src=f[i++]+'?v=2';s.onload=nx;s.onerror=e=>{tales=null;no(e)};document.head.append(s)};nx()}))}
 function toHarbor(){if(!ok)return;if(hopen)ess(false);$('veil').className='on';needTales().then(()=>go('harbor',()=>{setHash('harbor');HB.enter(env)})).catch(e=>{console.error(e);$('veil').className=''})}
 $('tH').onclick=$('tales').onclick=toHarbor;
 
